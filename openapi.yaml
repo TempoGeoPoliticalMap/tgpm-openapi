@@ -4,8 +4,8 @@ info:
   version: 0.0.1
 servers:
   #  TODO TGPM-5
-  - url: 'https://template.com'
-    description: Localhost
+  - url: 'https://tgpm.world'
+    description: Production
 security: [ ]
 #  - JWT: [ ]
 tags:
@@ -55,6 +55,8 @@ components:
       $ref: 'schema/v1/event.yaml#/EventResponseBody'
     EventListResponseBody:
       $ref: 'schema/v1/event.yaml#/EventListResponseBody'
+    EventTimeStateRelativeToNow:
+      $ref: 'schema/v1/event.yaml#/EventTimeStateRelativeToNow'
 
     # ERRORS
     #    ErrorObjects:

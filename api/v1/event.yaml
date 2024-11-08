@@ -1,6 +1,7 @@
 # /v1/events:
 EventList:
   get:
+    operationId: v1_events_get
     summary: "List of Historical Political Events."
     tags:
       - Events

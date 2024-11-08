@@ -3,21 +3,22 @@ info:
   title: TempoGeoPolitical Map RESTful API
   version: 0.0.1
 servers:
-  - url: 'https://template.com'
-    description: Localhost
-security: [ ]
+  - url: 'https://tgpm.world'
+    description: Production
+security: []
 tags:
   - name: Events
     description: Historical Political Events APIs
 paths:
   /v1/events:
     get:
+      operationId: v1_events_get
       summary: List of Historical Political Events.
       tags:
         - Events
       parameters:
         - $ref: '#/components/parameters/Accept'
-      security: [ ]
+      security: []
       responses:
         '200':
           description: ok
@@ -72,8 +73,6 @@ components:
     EventType:
       type: string
       description: Type of an Event.
-      enum:
-        - WARFARE_AND_ARMED_CONFLICTS
     EventTypeList:
       type: array
       description: List of Event Types to filter Events.
@@ -83,7 +82,7 @@ components:
     WikidataId:
       type: string
       description: 'Record ID of a data item in https://www.wikidata.org.'
-      example: Q178810
+      example: 'http://www.wikidata.org/entity/Q178810'
     EventName:
       type: string
       description: Name of a historical political Event.
@@ -168,42 +167,18 @@ components:
             - $ref: '#/components/schemas/WikidataId'
         name:
           $ref: '#/components/schemas/EventName'
-        countries:
-          allOf:
-            - $ref: '#/components/schemas/CountryList'
-            - example:
-                - wikidataId: Q858
-                  name: Syria
-        locations:
-          allOf:
-            - $ref: '#/components/schemas/LocationList'
-            - example:
-                - wikidataId: Q858
-                  name: Syria
-                  coodrinate: '39.3112722,-102.2917972'
         timeStateRelativeToNow:
           allOf:
-            - type: string
-              description: 'Indicates wherether event is in past, happens now or will occur in future.'
-              enum:
-                - PAST
-                - ONGOING
-                - FUTURE
-            - example: ONGOING
+            - $ref: '#/components/schemas/EventTimeStateRelativeToNow'
+            - example: FUTURE
         startTime:
           allOf:
             - $ref: '#/components/schemas/DateTime'
             - example: 2011-03-15T00:00:00.000Z
-        endTime:
-          allOf:
-            - $ref: '#/components/schemas/DateTime'
-            - example: null
       required:
         - type
         - wikidataId
         - name
-        - countries
-        - timeStateRelativeToNow
         - startTime
     EventResponseBody:
       type: object
@@ -218,6 +193,9 @@ components:
           items:
             $ref: '#/components/schemas/Event'
           maxItems: 10000
+    EventTimeStateRelativeToNow:
+      type: string
+      description: 'Indicates wherether event is in past, happens now or will occur in future.'
     BasicErrorObject:
       type: object
       properties:
