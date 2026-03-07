@@ -1,14 +1,17 @@
 openapi: 3.0.3
 info:
   title: TempoGeoPolitical Map RESTful API
+  description: API for querying historical political events and metadata filter values.
   version: 0.2.0
+  contact:
+    name: TempoGeoPolitical Map API Team
 servers:
   - url: https://tgpm.world
     description: Production
-  - url: https://staging.tgpm.world
-    description: Staging
   - url: http://localhost:8080
     description: Local development
+security:
+  - BearerAuth: []
 tags:
   - name: Events
     description: Historical Political Events APIs
@@ -19,11 +22,11 @@ paths:
     get:
       operationId: v1_events_get
       summary: List of Historical Political Events.
+      description: Returns a list of historical political events for API v1.
       tags:
         - Events
       parameters:
         - $ref: "#/components/parameters/Accept"
-      security: []
       responses:
         "200":
           description: ok
@@ -77,6 +80,7 @@ paths:
     get:
       operationId: v2_events_get
       summary: List of Historical Political Events.
+      description: Returns a paginated list of historical political events filtered by type, region, country, and time range.
       tags:
         - Events
       parameters:
@@ -141,6 +145,7 @@ paths:
     get:
       operationId: v2_metadata_event_types_get
       summary: List available event type filter values.
+      description: Returns all event type values available for the `types` filter.
       tags:
         - Metadata
       parameters:
@@ -198,6 +203,7 @@ paths:
     get:
       operationId: v2_metadata_regions_get
       summary: List available region filter values.
+      description: Returns all region values available for the `regions` filter.
       tags:
         - Metadata
       parameters:
@@ -255,6 +261,7 @@ paths:
     get:
       operationId: v2_metadata_country_codes_get
       summary: List available country code filter values.
+      description: Returns a paginated list of country code values available for the `countries` filter.
       tags:
         - Metadata
       parameters:
@@ -312,127 +319,121 @@ paths:
               schema:
                 $ref: "#/components/schemas/BasicErrorObject"
 components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Accept:
+      name: Accept
+      in: header
+      description: Default accept header
+      required: false
+      schema:
+        type: string
+      example: application/json
+    PageQueryParameter:
+      name: page
+      in: query
+      description: Page number (1-based index).
+      required: false
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        default: 1
+      example: 1
+    PageSizeQueryParameter:
+      name: pageSize
+      in: query
+      description: Number of items per page.
+      required: false
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 1000
+        default: 100
+      example: 100
+    EventTypeListQueryParameter:
+      name: types
+      in: query
+      description: Type(s) of an Event:<br> <ul> <li>`WARFARE_AND_ARMED_CONFLICTS` - Armed hostilities, military operations, and violent conflict between organised actors.</li> </ul>
+      required: false
+      schema:
+        type: array
+        items:
+          $ref: "#/components/schemas/event_EventType"
+        minItems: 0
+        maxItems: 1000
+        example:
+          - WARFARE_AND_ARMED_CONFLICTS
+      style: form
+      explode: false
+    EventRegionListQueryParameter:
+      name: regions
+      in: query
+      description: World Regions.<br> <ul> <li>`EAST_ASIA_AND_PACIFIC`</li> <li>`EUROPE_AND_CENTRAL_ASIA`</li> <li>`LATIN_AMERICA_AND_CARIBBEAN`</li> <li>`MIDDLE_EAST_AND_NORTH_AFRICA`</li> <li>`NORTH_AMERICA`</li> <li>`SOUTH_ASIA`</li> <li>`SUB_SAHARAN_AFRICA`</li> </ul>
+      required: false
+      schema:
+        type: array
+        items:
+          $ref: "#/components/schemas/Region"
+        minItems: 0
+        maxItems: 10
+        example:
+          - EUROPE_AND_CENTRAL_ASIA
+          - MIDDLE_EAST_AND_NORTH_AFRICA
+      style: form
+      explode: false
+    EventCountryListQueryParameter:
+      name: countries
+      in: query
+      description: Country code(s) to filter Events by.
+      required: false
+      schema:
+        type: array
+        items:
+          type: string
+          minLength: 3
+          maxLength: 3
+          pattern: ^[A-Z]{3}$
+        minItems: 0
+        maxItems: 250
+        example:
+          - FRA
+          - GBR
+      style: form
+      explode: false
+    TimeslotStartDateQueryParameter:
+      name: timeslot_start
+      in: query
+      description: Timeslot start date-time in UTC (ISO 8601) to filter by.
+      required: false
+      schema:
+        $ref: "#/components/schemas/event_DateTime"
+      example: "2022-05-01T00:00:00Z"
+    TimeslotEndDateQueryParameter:
+      name: timeslot_end
+      in: query
+      description: Timeslot end date-time in UTC (ISO 8601) to filter by.
+      required: false
+      schema:
+        $ref: "#/components/schemas/event_DateTime"
+      example: "2022-05-30T18:20:00Z"
+    CountryCodeSearchQueryParameter:
+      name: q
+      in: query
+      description: Case-insensitive search query for country name or country code.
+      required: false
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 120
+        pattern: ^.*\S.*$
+      example: united
   schemas:
-    V1EventType:
-      $ref: "#/components/schemas/EventType"
-    V1EventTypeList:
-      $ref: "#/components/schemas/EventTypeList"
-    V1WikidataId:
-      $ref: "#/components/schemas/WikidataId"
-    V1EventName:
-      $ref: "#/components/schemas/EventName"
-    V1Region:
-      $ref: "#/components/schemas/event_Region"
-    V1RegionList:
-      $ref: "#/components/schemas/event_RegionList"
-    V1CountryCode:
-      $ref: "#/components/schemas/event_CountryCode"
-    V1CountryCodeList:
-      $ref: "#/components/schemas/CountryCodeList"
-    V1Country:
-      $ref: "#/components/schemas/event_Country"
-    V1CountryList:
-      $ref: "#/components/schemas/event_CountryList"
-    V1Location:
-      $ref: "#/components/schemas/event_Location"
-    V1LocationList:
-      $ref: "#/components/schemas/event_LocationList"
-    V1DateTime:
-      $ref: "#/components/schemas/DateTime"
-    V1Event:
-      $ref: "#/components/schemas/Event"
-    V1EventResponseBody:
-      $ref: "#/components/schemas/EventResponseBody"
-    V1EventListResponseBody:
-      $ref: "#/components/schemas/EventListResponseBody"
-    V1EventTimeStateRelativeToNow:
-      $ref: "#/components/schemas/EventTimeStateRelativeToNow"
-    V2EventType:
-      $ref: "#/components/schemas/event_EventType"
-    V2EventTypeList:
-      $ref: "#/components/schemas/event_EventTypeList"
-    V2WikidataId:
-      $ref: "#/components/schemas/event_WikidataId"
-    V2EventName:
-      $ref: "#/components/schemas/event_EventName"
-    V2EventDescription:
-      $ref: "#/components/schemas/EventDescription"
-    V2Region:
-      $ref: "#/components/schemas/Region"
-    V2RegionList:
-      $ref: "#/components/schemas/RegionList"
-    V2CountryCode:
-      $ref: "#/components/schemas/CountryCode"
-    V2CountryCodeList:
-      $ref: "#/components/schemas/event_CountryCodeList"
-    V2Country:
-      $ref: "#/components/schemas/Country"
-    V2CountryList:
-      $ref: "#/components/schemas/CountryList"
-    V2Location:
-      $ref: "#/components/schemas/Location"
-    V2LocationList:
-      $ref: "#/components/schemas/LocationList"
-    V2DateTime:
-      $ref: "#/components/schemas/event_DateTime"
-    V2Event:
-      $ref: "#/components/schemas/event_Event"
-    V2EventResponseBody:
-      $ref: "#/components/schemas/event_EventResponseBody"
-    V2EventListResponseBody:
-      $ref: "#/components/schemas/event_EventListResponseBody"
-    V2EventTimeStateRelativeToNow:
-      $ref: "#/components/schemas/event_EventTimeStateRelativeToNow"
-    V2Pagination:
-      $ref: "#/components/schemas/Pagination"
-    V2EventTypeMetadataItem:
-      $ref: "#/components/schemas/EventTypeMetadataItem"
-    V2EventTypeMetadataListResponseBody:
-      $ref: "#/components/schemas/EventTypeMetadataListResponseBody"
-    V2RegionMetadataItem:
-      $ref: "#/components/schemas/RegionMetadataItem"
-    V2RegionMetadataListResponseBody:
-      $ref: "#/components/schemas/RegionMetadataListResponseBody"
-    V2CountryCodeMetadataItem:
-      $ref: "#/components/schemas/CountryCodeMetadataItem"
-    V2CountryCodeMetadataListResponseBody:
-      $ref: "#/components/schemas/CountryCodeMetadataListResponseBody"
-    V1BasicErrorObject:
-      $ref: "#/components/schemas/BasicErrorObject"
-    V1Error400:
-      $ref: "#/components/schemas/Error400"
-    V1Error401:
-      $ref: "#/components/schemas/Error401"
-    V1Error403:
-      $ref: "#/components/schemas/Error403"
-    V1Error404:
-      $ref: "#/components/schemas/Error404"
-    V1Error406:
-      $ref: "#/components/schemas/Error406"
-    V1Error409:
-      $ref: "#/components/schemas/Error409"
-    V1Error422:
-      $ref: "#/components/schemas/Error422"
-    V1Error429:
-      $ref: "#/components/schemas/Error429"
-    V2BasicErrorObject:
-      $ref: "#/components/schemas/BasicErrorObject"
-    V2Error400:
-      $ref: "#/components/schemas/Error400"
-    V2Error401:
-      $ref: "#/components/schemas/Error401"
-    V2Error403:
-      $ref: "#/components/schemas/Error403"
-    V2Error404:
-      $ref: "#/components/schemas/Error404"
-    V2Error406:
-      $ref: "#/components/schemas/Error406"
-    V2Error409:
-      $ref: "#/components/schemas/Error409"
-    V2Error422:
-      $ref: "#/components/schemas/Error422"
-    V2Error429:
-      $ref: "#/components/schemas/Error429"
     ResourceId:
       type: string
       example: a1
@@ -562,10 +563,32 @@ components:
       minLength: 3
       maxLength: 100
       pattern: ^[A-Z][A-Z0-9_]*$
-      x-extensible-enum:
+      enum:
         - WARFARE_AND_ARMED_CONFLICTS
       x-enumDescriptions:
         WARFARE_AND_ARMED_CONFLICTS: Armed hostilities, military operations, and violent conflict between organised actors.
+    Region:
+      type: string
+      description: World Region.
+      minLength: 10
+      maxLength: 40
+      pattern: ^[A-Z_]+$
+      enum:
+        - EAST_ASIA_AND_PACIFIC
+        - EUROPE_AND_CENTRAL_ASIA
+        - LATIN_AMERICA_AND_CARIBBEAN
+        - MIDDLE_EAST_AND_NORTH_AFRICA
+        - NORTH_AMERICA
+        - SOUTH_ASIA
+        - SUB_SAHARAN_AFRICA
+      x-enumDescriptions:
+        EAST_ASIA_AND_PACIFIC: Countries in East Asia, Southeast Asia, and Pacific island regions.
+        EUROPE_AND_CENTRAL_ASIA: Countries in Europe and Central Asia.
+        LATIN_AMERICA_AND_CARIBBEAN: Countries in Latin America and Caribbean regions.
+        MIDDLE_EAST_AND_NORTH_AFRICA: Countries in the Middle East and North Africa.
+        NORTH_AMERICA: Countries in North America.
+        SOUTH_ASIA: Countries in South Asia.
+        SUB_SAHARAN_AFRICA: Countries in Sub-Saharan Africa.
     event_DateTime:
       type: string
       description: Event timestamp in UTC using ISO 8601 date-time format.
@@ -595,28 +618,6 @@ components:
       maxLength: 5000
       pattern: ^.*\S.*$
       example: "The Syrian civil war is an ongoing multi-sided civil war in Syria fought between the Ba'athist Syrian Arab Republic led by Syrian President Bashar al-Assad, along with domestic and foreign allies, and various domestic and foreign forces opposing both the Syrian government and each other in varying combinations. The war is currently the second deadliest of the 21st century. "
-    Region:
-      type: string
-      description: World Region.
-      minLength: 10
-      maxLength: 40
-      pattern: ^[A-Z_]+$
-      x-extensible-enum:
-        - EAST_ASIA_AND_PACIFIC
-        - EUROPE_AND_CENTRAL_ASIA
-        - LATIN_AMERICA_AND_CARIBBEAN
-        - MIDDLE_EAST_AND_NORTH_AFRICA
-        - NORTH_AMERICA
-        - SOUTH_ASIA
-        - SUB_SAHARAN_AFRICA
-      x-enumDescriptions:
-        EAST_ASIA_AND_PACIFIC: Countries in East Asia, Southeast Asia, and Pacific island regions.
-        EUROPE_AND_CENTRAL_ASIA: Countries in Europe and Central Asia.
-        LATIN_AMERICA_AND_CARIBBEAN: Countries in Latin America and Caribbean regions.
-        MIDDLE_EAST_AND_NORTH_AFRICA: Countries in the Middle East and North Africa.
-        NORTH_AMERICA: Countries in North America.
-        SOUTH_ASIA: Countries in South Asia.
-        SUB_SAHARAN_AFRICA: Countries in Sub-Saharan Africa.
     RegionList:
       type: array
       description: List of World Regions to filter Events.
@@ -685,7 +686,7 @@ components:
       minLength: 4
       maxLength: 7
       pattern: ^[A-Z_]+$
-      x-extensible-enum:
+      enum:
         - PAST
         - ONGOING
         - FUTURE
@@ -914,253 +915,3 @@ components:
       required:
         - data
         - pagination
-    EventTypeList:
-      type: array
-      description: List of Event Types to filter Events.
-      items:
-        $ref: "#/components/schemas/EventType"
-      maxItems: 1000
-    event_Region:
-      type: string
-      description: World Region.
-      enum:
-        - east_asia_and_pacific
-        - europe_and_central_asia
-        - latin_america_and_caribbean
-        - middle_east_and_north_africa
-        - north_america
-        - south_asia
-        - sub_saharan_africa
-    event_RegionList:
-      type: array
-      description: List of World Regions to filter Events.
-      items:
-        $ref: "#/components/schemas/event_Region"
-      maxItems: 10
-    event_CountryCode:
-      type: string
-      description: Country Codes.
-    CountryCodeList:
-      type: array
-      description: List of Country Codes to filter Events.
-      items:
-        $ref: "#/components/schemas/event_CountryCode"
-      maxItems: 250
-    event_Country:
-      type: object
-      description: Information about a Country related to the Event.
-      properties:
-        wikidataId:
-          allOf:
-            - $ref: "#/components/schemas/WikidataId"
-            - example: Q858
-        name:
-          type: string
-          example: Syria
-    event_CountryList:
-      type: array
-      description: List of Countries related to the Event.
-      items:
-        $ref: "#/components/schemas/event_Country"
-      maxItems: 200
-    event_Location:
-      type: object
-      description: Information about a Location related to the Event.
-      properties:
-        wikidataId:
-          allOf:
-            - $ref: "#/components/schemas/WikidataId"
-            - example: Q858
-        name:
-          type: string
-          example: Syria
-        coodrinate:
-          type: string
-          example: 39.3112722,-102.2917972
-    event_LocationList:
-      type: array
-      description: List of Locations related to the Event.
-      items:
-        $ref: "#/components/schemas/event_Location"
-      maxItems: 200
-    EventResponseBody:
-      type: object
-      properties:
-        data:
-          $ref: "#/components/schemas/Event"
-    event_EventTypeList:
-      type: array
-      description: List of Event Types to filter Events.
-      items:
-        $ref: "#/components/schemas/event_EventType"
-      minItems: 0
-      maxItems: 1000
-    event_CountryCodeList:
-      type: array
-      description: List of Country Codes to filter Events.
-      items:
-        $ref: "#/components/schemas/CountryCode"
-      minItems: 0
-      maxItems: 250
-    event_EventResponseBody:
-      type: object
-      properties:
-        data:
-          $ref: "#/components/schemas/event_Event"
-      required:
-        - data
-    Error409:
-      allOf:
-        - $ref: "#/components/schemas/BasicErrorObject"
-        - type: object
-          properties:
-            status:
-              example: 409
-            title:
-              example: Conflict
-    Error422:
-      allOf:
-        - $ref: "#/components/schemas/BasicErrorObject"
-        - type: object
-          properties:
-            status:
-              example: 422
-            title:
-              example: Unprocessable entity
-  parameters:
-    V1Accept:
-      $ref: "#/components/parameters/Accept"
-    V2Accept:
-      $ref: "#/components/parameters/Accept"
-    V2PageQueryParameter:
-      $ref: "#/components/parameters/PageQueryParameter"
-    V2PageSizeQueryParameter:
-      $ref: "#/components/parameters/PageSizeQueryParameter"
-    V2EventTypeListQueryParameter:
-      $ref: "#/components/parameters/EventTypeListQueryParameter"
-    V2EventRegionListQueryParameter:
-      $ref: "#/components/parameters/EventRegionListQueryParameter"
-    V2EventCountryListQueryParameter:
-      $ref: "#/components/parameters/EventCountryListQueryParameter"
-    V2CountryCodeSearchQueryParameter:
-      $ref: "#/components/parameters/CountryCodeSearchQueryParameter"
-    V2TimeslotStartDateQueryParameter:
-      $ref: "#/components/parameters/TimeslotStartDateQueryParameter"
-    V2TimeslotEndDateQueryParameter:
-      $ref: "#/components/parameters/TimeslotEndDateQueryParameter"
-    Accept:
-      name: Accept
-      in: header
-      description: Default accept header
-      required: false
-      schema:
-        type: string
-      example: application/json
-    PageQueryParameter:
-      name: page
-      in: query
-      description: Page number (1-based index).
-      required: false
-      schema:
-        type: integer
-        format: int32
-        minimum: 1
-        default: 1
-      example: 1
-    PageSizeQueryParameter:
-      name: pageSize
-      in: query
-      description: Number of items per page.
-      required: false
-      schema:
-        type: integer
-        format: int32
-        minimum: 1
-        maximum: 1000
-        default: 100
-      example: 100
-    EventTypeListQueryParameter:
-      name: types
-      in: query
-      description: Type(s) of an Event:<br> <ul> <li>`WARFARE_AND_ARMED_CONFLICTS` - Armed hostilities, military operations, and violent conflict between organised actors.</li> </ul>
-      required: false
-      schema:
-        type: array
-        items:
-          $ref: "#/components/schemas/event_EventType"
-        minItems: 0
-        maxItems: 1000
-        example:
-          - WARFARE_AND_ARMED_CONFLICTS
-      style: form
-      explode: false
-    EventRegionListQueryParameter:
-      name: regions
-      in: query
-      description: World Regions.<br> <ul> <li>`EAST_ASIA_AND_PACIFIC`</li> <li>`EUROPE_AND_CENTRAL_ASIA`</li> <li>`LATIN_AMERICA_AND_CARIBBEAN`</li> <li>`MIDDLE_EAST_AND_NORTH_AFRICA`</li> <li>`NORTH_AMERICA`</li> <li>`SOUTH_ASIA`</li> <li>`SUB_SAHARAN_AFRICA`</li> </ul>
-      required: false
-      schema:
-        type: array
-        items:
-          type: string
-          enum:
-            - EAST_ASIA_AND_PACIFIC
-            - EUROPE_AND_CENTRAL_ASIA
-            - LATIN_AMERICA_AND_CARIBBEAN
-            - MIDDLE_EAST_AND_NORTH_AFRICA
-            - NORTH_AMERICA
-            - SOUTH_ASIA
-            - SUB_SAHARAN_AFRICA
-        minItems: 0
-        maxItems: 10
-        example:
-          - EUROPE_AND_CENTRAL_ASIA
-          - MIDDLE_EAST_AND_NORTH_AFRICA
-      style: form
-      explode: false
-    EventCountryListQueryParameter:
-      name: countries
-      in: query
-      description: Country code(s) to filter Events by.
-      required: false
-      schema:
-        type: array
-        items:
-          type: string
-          minLength: 3
-          maxLength: 3
-          pattern: ^[A-Z]{3}$
-        minItems: 0
-        maxItems: 250
-        example:
-          - FRA
-          - GBR
-      style: form
-      explode: false
-    TimeslotStartDateQueryParameter:
-      name: timeslot_start
-      in: query
-      description: Timeslot start date-time in UTC (ISO 8601) to filter by.
-      required: false
-      schema:
-        $ref: "#/components/schemas/event_DateTime"
-      example: "2022-05-01T00:00:00Z"
-    TimeslotEndDateQueryParameter:
-      name: timeslot_end
-      in: query
-      description: Timeslot end date-time in UTC (ISO 8601) to filter by.
-      required: false
-      schema:
-        $ref: "#/components/schemas/event_DateTime"
-      example: "2022-05-30T18:20:00Z"
-    CountryCodeSearchQueryParameter:
-      name: q
-      in: query
-      description: Case-insensitive search query for country name or country code.
-      required: false
-      schema:
-        type: string
-        minLength: 1
-        maxLength: 120
-        pattern: ^.*\S.*$
-      example: united
