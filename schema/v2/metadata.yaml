@@ -33,6 +33,12 @@ EventTypeMetadataListResponseBody:
       minItems: 0
       maxItems: 1000
       example:
+        - code: GEOPOLITICAL_GROUP
+          name: "Geopolitical Group"
+          description: "Political grouping of states with shared geopolitical interests."
+        - code: INTERNATIONAL_ORGANISATION
+          name: "International Organisation"
+          description: "Intergovernmental organisation operating across multiple countries."
         - code: WARFARE_AND_ARMED_CONFLICTS
           name: "Warfare and Armed Conflicts"
           description: "Armed hostilities, military operations, and violent conflict between organised actors."

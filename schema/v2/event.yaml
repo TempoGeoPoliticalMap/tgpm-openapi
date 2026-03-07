@@ -8,8 +8,26 @@ EventType:
   maxLength: 100
   pattern: "^[A-Z][A-Z0-9_]*$"
   enum:
+    - GEOPOLITICAL_GROUP
+    - INTERNATIONAL_ORGANISATION
+    - MILITARY_ALLIANCE
+    - MULTINATIONAL_MILITARY_COALITION
+    - POLITICAL_CONFERENCE
+    - POLITICAL_CRISIS
+    - POLITICAL_MURDER
+    - SOURCE_OF_INTERNATIONAL_LAW
+    - SUPRANATIONAL_UNION
     - WARFARE_AND_ARMED_CONFLICTS
   x-enumDescriptions:
+    GEOPOLITICAL_GROUP: "Political grouping of states with shared geopolitical interests."
+    INTERNATIONAL_ORGANISATION: "Intergovernmental organisation operating across multiple countries."
+    MILITARY_ALLIANCE: "Formal military alliance between states."
+    MULTINATIONAL_MILITARY_COALITION: "Coalition of multiple countries formed for military operations."
+    POLITICAL_CONFERENCE: "Formal political conference involving state or institutional actors."
+    POLITICAL_CRISIS: "Significant political instability or confrontation."
+    POLITICAL_MURDER: "Politically motivated assassination or killing."
+    SOURCE_OF_INTERNATIONAL_LAW: "Treaty, convention, or other recognised source of international law."
+    SUPRANATIONAL_UNION: "Union in which member states delegate authority to shared institutions."
     WARFARE_AND_ARMED_CONFLICTS: "Armed hostilities, military operations, and violent conflict between organised actors."
 
 EventTypeList:

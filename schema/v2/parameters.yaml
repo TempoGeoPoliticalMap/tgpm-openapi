@@ -41,6 +41,15 @@ EventTypeListQueryParameter:
   in: query
   description: Type(s) of an Event:<br>
     <ul>
+    <li>`GEOPOLITICAL_GROUP` - Political grouping of states with shared geopolitical interests.</li>
+    <li>`INTERNATIONAL_ORGANISATION` - Intergovernmental organisation operating across multiple countries.</li>
+    <li>`MILITARY_ALLIANCE` - Formal military alliance between states.</li>
+    <li>`MULTINATIONAL_MILITARY_COALITION` - Coalition of multiple countries formed for military operations.</li>
+    <li>`POLITICAL_CONFERENCE` - Formal political conference involving state or institutional actors.</li>
+    <li>`POLITICAL_CRISIS` - Significant political instability or confrontation.</li>
+    <li>`POLITICAL_MURDER` - Politically motivated assassination or killing.</li>
+    <li>`SOURCE_OF_INTERNATIONAL_LAW` - Treaty, convention, or other recognised source of international law.</li>
+    <li>`SUPRANATIONAL_UNION` - Union in which member states delegate authority to shared institutions.</li>
     <li>`WARFARE_AND_ARMED_CONFLICTS` - Armed hostilities, military operations, and violent conflict between organised actors.</li>
     </ul>
   required: false
@@ -51,6 +60,7 @@ EventTypeListQueryParameter:
     minItems: 0
     maxItems: 1000
     example:
+      - GEOPOLITICAL_GROUP
       - WARFARE_AND_ARMED_CONFLICTS
   style: form
   explode: false
