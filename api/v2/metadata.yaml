@@ -6,56 +6,56 @@ EventTypeMetadataList:
     tags:
       - Metadata
     parameters:
-      - $ref: '../../schema/v2/parameters.yaml#/Accept'
+      - $ref: "../../schema/v2/parameters.yaml#/Accept"
     responses:
-      '200':
+      "200":
         description: List of available event type values for filtering.
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/metadata.yaml#/EventTypeMetadataListResponseBody'
-      '400':
+              $ref: "../../schema/v2/metadata.yaml#/EventTypeMetadataListResponseBody"
+      "400":
         description: Bad request
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error400'
-      '401':
+              $ref: "../../schema/v2/error.yaml#/Error400"
+      "401":
         description: Unauthorized
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error401'
-      '403':
+              $ref: "../../schema/v2/error.yaml#/Error401"
+      "403":
         description: Forbidden
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error403'
-      '404':
+              $ref: "../../schema/v2/error.yaml#/Error403"
+      "404":
         description: Not Found
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error404'
-      '406':
+              $ref: "../../schema/v2/error.yaml#/Error404"
+      "406":
         description: Not Acceptable
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error406'
-      '429':
+              $ref: "../../schema/v2/error.yaml#/Error406"
+      "429":
         description: Too Many Requests
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error429'
-      '500':
+              $ref: "../../schema/v2/error.yaml#/Error429"
+      "500":
         description: Internal Server Error
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/BasicErrorObject'
+              $ref: "../../schema/v2/error.yaml#/BasicErrorObject"
 
 # /v2/metadata/regions:
 RegionMetadataList:
@@ -65,56 +65,56 @@ RegionMetadataList:
     tags:
       - Metadata
     parameters:
-      - $ref: '../../schema/v2/parameters.yaml#/Accept'
+      - $ref: "../../schema/v2/parameters.yaml#/Accept"
     responses:
-      '200':
+      "200":
         description: List of available region values for filtering.
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/metadata.yaml#/RegionMetadataListResponseBody'
-      '400':
+              $ref: "../../schema/v2/metadata.yaml#/RegionMetadataListResponseBody"
+      "400":
         description: Bad request
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error400'
-      '401':
+              $ref: "../../schema/v2/error.yaml#/Error400"
+      "401":
         description: Unauthorized
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error401'
-      '403':
+              $ref: "../../schema/v2/error.yaml#/Error401"
+      "403":
         description: Forbidden
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error403'
-      '404':
+              $ref: "../../schema/v2/error.yaml#/Error403"
+      "404":
         description: Not Found
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error404'
-      '406':
+              $ref: "../../schema/v2/error.yaml#/Error404"
+      "406":
         description: Not Acceptable
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error406'
-      '429':
+              $ref: "../../schema/v2/error.yaml#/Error406"
+      "429":
         description: Too Many Requests
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error429'
-      '500':
+              $ref: "../../schema/v2/error.yaml#/Error429"
+      "500":
         description: Internal Server Error
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/BasicErrorObject'
+              $ref: "../../schema/v2/error.yaml#/BasicErrorObject"
 
 # /v2/metadata/country-codes:
 CountryCodeMetadataList:
@@ -124,56 +124,56 @@ CountryCodeMetadataList:
     tags:
       - Metadata
     parameters:
-      - $ref: '../../schema/v2/parameters.yaml#/Accept'
-      - $ref: '../../schema/v2/parameters.yaml#/PageQueryParameter'
-      - $ref: '../../schema/v2/parameters.yaml#/PageSizeQueryParameter'
-      - $ref: '../../schema/v2/parameters.yaml#/CountryCodeSearchQueryParameter'
+      - $ref: "../../schema/v2/parameters.yaml#/Accept"
+      - $ref: "../../schema/v2/parameters.yaml#/PageQueryParameter"
+      - $ref: "../../schema/v2/parameters.yaml#/PageSizeQueryParameter"
+      - $ref: "../../schema/v2/parameters.yaml#/CountryCodeSearchQueryParameter"
     responses:
-      '200':
+      "200":
         description: List of available country code values for filtering.
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/metadata.yaml#/CountryCodeMetadataListResponseBody'
-      '400':
+              $ref: "../../schema/v2/metadata.yaml#/CountryCodeMetadataListResponseBody"
+      "400":
         description: Bad request
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error400'
-      '401':
+              $ref: "../../schema/v2/error.yaml#/Error400"
+      "401":
         description: Unauthorized
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error401'
-      '403':
+              $ref: "../../schema/v2/error.yaml#/Error401"
+      "403":
         description: Forbidden
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error403'
-      '404':
+              $ref: "../../schema/v2/error.yaml#/Error403"
+      "404":
         description: Not Found
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error404'
-      '406':
+              $ref: "../../schema/v2/error.yaml#/Error404"
+      "406":
         description: Not Acceptable
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error406'
-      '429':
+              $ref: "../../schema/v2/error.yaml#/Error406"
+      "429":
         description: Too Many Requests
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/Error429'
-      '500':
+              $ref: "../../schema/v2/error.yaml#/Error429"
+      "500":
         description: Internal Server Error
         content:
           application/json:
             schema:
-              $ref: '../../schema/v2/error.yaml#/BasicErrorObject'
+              $ref: "../../schema/v2/error.yaml#/BasicErrorObject"

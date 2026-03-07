@@ -19,6 +19,7 @@ npm install
 ```
 
 Pre-commit checks now run:
+
 - OpenAPI bundle generation (`npx @redocly/cli bundle openapi.yaml --output openapi.bundled.yaml`)
 - Auto-format of generated bundle (`prettier --write openapi.bundled.yaml`)
 - YAML/Markdown format check (`prettier --check`)

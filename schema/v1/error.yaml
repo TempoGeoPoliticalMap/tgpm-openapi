@@ -2,7 +2,7 @@ BasicErrorObject:
   type: object
   properties:
     id:
-      $ref: './parameters.yaml#/ResourceId'
+      $ref: "./parameters.yaml#/ResourceId"
     code:
       type: integer
       description: An application-specific error code, expressed as a string value.
@@ -15,7 +15,7 @@ BasicErrorObject:
 
 Error400:
   allOf:
-    - $ref: '#/BasicErrorObject'
+    - $ref: "#/BasicErrorObject"
     - type: object
       properties:
         status:
@@ -25,7 +25,7 @@ Error400:
 
 Error401:
   allOf:
-    - $ref: '#/BasicErrorObject'
+    - $ref: "#/BasicErrorObject"
     - type: object
       properties:
         status:
@@ -35,7 +35,7 @@ Error401:
 
 Error403:
   allOf:
-    - $ref: '#/BasicErrorObject'
+    - $ref: "#/BasicErrorObject"
     - type: object
       properties:
         status:
@@ -45,7 +45,7 @@ Error403:
 
 Error404:
   allOf:
-    - $ref: '#/BasicErrorObject'
+    - $ref: "#/BasicErrorObject"
     - type: object
       properties:
         status:
@@ -55,7 +55,7 @@ Error404:
 
 Error406:
   allOf:
-    - $ref: '#/BasicErrorObject'
+    - $ref: "#/BasicErrorObject"
     - type: object
       properties:
         status:
@@ -65,7 +65,7 @@ Error406:
 
 Error409:
   allOf:
-    - $ref: '#/BasicErrorObject'
+    - $ref: "#/BasicErrorObject"
     - type: object
       properties:
         status:
@@ -75,7 +75,7 @@ Error409:
 
 Error422:
   allOf:
-    - $ref: '#/BasicErrorObject'
+    - $ref: "#/BasicErrorObject"
     - type: object
       properties:
         status:
@@ -85,7 +85,7 @@ Error422:
 
 Error429:
   allOf:
-    - $ref: '#/BasicErrorObject'
+    - $ref: "#/BasicErrorObject"
     - type: object
       properties:
         status:

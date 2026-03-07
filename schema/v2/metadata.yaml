@@ -5,19 +5,19 @@ EventTypeMetadataItem:
   description: Metadata entry for an event type filter value.
   properties:
     code:
-      $ref: './event.yaml#/EventType'
+      $ref: "./event.yaml#/EventType"
     name:
       type: string
       minLength: 1
       maxLength: 120
       pattern: '^.*\S.*$'
-      example: 'Warfare and Armed Conflicts'
+      example: "Warfare and Armed Conflicts"
     description:
       type: string
       minLength: 1
       maxLength: 500
       pattern: '^.*\S.*$'
-      example: 'Armed hostilities, military operations, and violent conflict between organised actors.'
+      example: "Armed hostilities, military operations, and violent conflict between organised actors."
   required:
     - code
     - name
@@ -29,13 +29,13 @@ EventTypeMetadataListResponseBody:
     data:
       type: array
       items:
-        $ref: '#/EventTypeMetadataItem'
+        $ref: "#/EventTypeMetadataItem"
       minItems: 0
       maxItems: 1000
       example:
         - code: WARFARE_AND_ARMED_CONFLICTS
-          name: 'Warfare and Armed Conflicts'
-          description: 'Armed hostilities, military operations, and violent conflict between organised actors.'
+          name: "Warfare and Armed Conflicts"
+          description: "Armed hostilities, military operations, and violent conflict between organised actors."
   required:
     - data
 
@@ -44,19 +44,19 @@ RegionMetadataItem:
   description: Metadata entry for a region filter value.
   properties:
     code:
-      $ref: './event.yaml#/Region'
+      $ref: "./event.yaml#/Region"
     name:
       type: string
       minLength: 1
       maxLength: 120
       pattern: '^.*\S.*$'
-      example: 'Europe and Central Asia'
+      example: "Europe and Central Asia"
     description:
       type: string
       minLength: 1
       maxLength: 300
       pattern: '^.*\S.*$'
-      example: 'Countries in Europe and Central Asia.'
+      example: "Countries in Europe and Central Asia."
     displayOrder:
       type: integer
       format: int32
@@ -67,7 +67,7 @@ RegionMetadataItem:
       nullable: true
       minLength: 10
       maxLength: 40
-      pattern: '^[A-Z_]+$'
+      pattern: "^[A-Z_]+$"
       example: null
     aliases:
       type: array
@@ -79,7 +79,7 @@ RegionMetadataItem:
         maxLength: 120
         pattern: '^.*\S.*$'
       example:
-        - 'MENA'
+        - "MENA"
   required:
     - code
     - name
@@ -91,16 +91,16 @@ RegionMetadataListResponseBody:
     data:
       type: array
       items:
-        $ref: '#/RegionMetadataItem'
+        $ref: "#/RegionMetadataItem"
       minItems: 0
       maxItems: 50
       example:
         - code: EUROPE_AND_CENTRAL_ASIA
-          name: 'Europe and Central Asia'
-          description: 'Countries in Europe and Central Asia.'
+          name: "Europe and Central Asia"
+          description: "Countries in Europe and Central Asia."
         - code: MIDDLE_EAST_AND_NORTH_AFRICA
-          name: 'Middle East and North Africa'
-          description: 'Countries in the Middle East and North Africa.'
+          name: "Middle East and North Africa"
+          description: "Countries in the Middle East and North Africa."
   required:
     - data
 
@@ -109,13 +109,13 @@ CountryCodeMetadataItem:
   description: Metadata entry for a country code filter value.
   properties:
     code:
-      $ref: './event.yaml#/CountryCode'
+      $ref: "./event.yaml#/CountryCode"
     name:
       type: string
       minLength: 1
       maxLength: 120
       pattern: '^.*\S.*$'
-      example: 'United Kingdom'
+      example: "United Kingdom"
   required:
     - code
     - name
@@ -126,16 +126,16 @@ CountryCodeMetadataListResponseBody:
     data:
       type: array
       items:
-        $ref: '#/CountryCodeMetadataItem'
+        $ref: "#/CountryCodeMetadataItem"
       minItems: 0
       maxItems: 500
       example:
         - code: GBR
-          name: 'United Kingdom'
+          name: "United Kingdom"
         - code: FRA
-          name: 'France'
+          name: "France"
     pagination:
-      $ref: './pagination.yaml#/Pagination'
+      $ref: "./pagination.yaml#/Pagination"
   required:
     - data
     - pagination

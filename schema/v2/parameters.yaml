@@ -3,7 +3,7 @@
 Accept:
   name: Accept
   in: header
-  description: 'Default accept header'
+  description: "Default accept header"
   required: false
   schema:
     type: string
@@ -47,7 +47,7 @@ EventTypeListQueryParameter:
   schema:
     type: array
     items:
-      $ref: 'event.yaml#/EventType'
+      $ref: "event.yaml#/EventType"
     minItems: 0
     maxItems: 1000
     example:
@@ -100,7 +100,7 @@ EventCountryListQueryParameter:
       type: string
       minLength: 3
       maxLength: 3
-      pattern: '^[A-Z]{3}$'
+      pattern: "^[A-Z]{3}$"
     minItems: 0
     maxItems: 250
     example:
@@ -115,8 +115,8 @@ TimeslotStartDateQueryParameter:
   description: Timeslot start date-time in UTC (ISO 8601) to filter by.
   required: false
   schema:
-    $ref: 'event.yaml#/DateTime'
-  example: '2022-05-01T00:00:00Z'
+    $ref: "event.yaml#/DateTime"
+  example: "2022-05-01T00:00:00Z"
 
 TimeslotEndDateQueryParameter:
   name: timeslot_end
@@ -124,8 +124,8 @@ TimeslotEndDateQueryParameter:
   description: Timeslot end date-time in UTC (ISO 8601) to filter by.
   required: false
   schema:
-    $ref: 'event.yaml#/DateTime'
-  example: '2022-05-30T18:20:00Z'
+    $ref: "event.yaml#/DateTime"
+  example: "2022-05-30T18:20:00Z"
 
 CountryCodeSearchQueryParameter:
   name: q
@@ -137,11 +137,9 @@ CountryCodeSearchQueryParameter:
     minLength: 1
     maxLength: 120
     pattern: '^.*\S.*$'
-  example: 'united'
+  example: "united"
 
 # Path Parameters
-
-
 
 # Model Shared Parameters
 

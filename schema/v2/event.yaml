@@ -6,39 +6,39 @@ EventType:
   description: Type of an Event.
   minLength: 3
   maxLength: 100
-  pattern: '^[A-Z][A-Z0-9_]*$'
+  pattern: "^[A-Z][A-Z0-9_]*$"
   x-extensible-enum:
     - WARFARE_AND_ARMED_CONFLICTS
   x-enumDescriptions:
-    WARFARE_AND_ARMED_CONFLICTS: 'Armed hostilities, military operations, and violent conflict between organised actors.'
+    WARFARE_AND_ARMED_CONFLICTS: "Armed hostilities, military operations, and violent conflict between organised actors."
 
 EventTypeList:
   type: array
-  description: 'List of Event Types to filter Events.'
+  description: "List of Event Types to filter Events."
   items:
-    $ref: '#/EventType'
+    $ref: "#/EventType"
   minItems: 0
   maxItems: 1000
 
 WikidataId:
   type: string
-  description: 'Wikidata entity ID (e.g., Q178810).'
+  description: "Wikidata entity ID (e.g., Q178810)."
   minLength: 2
   maxLength: 32
-  pattern: '^Q[1-9][0-9]*$'
-  example: 'Q178810'
+  pattern: "^Q[1-9][0-9]*$"
+  example: "Q178810"
 
 EventName:
   type: string
-  description: 'Name of a historical political Event.'
+  description: "Name of a historical political Event."
   minLength: 1
   maxLength: 200
   pattern: '^.*\S.*$'
-  example: 'Syrian Civil War'
+  example: "Syrian Civil War"
 
 EventDescription:
   type: string
-  description: 'Detailed information about a historical political Event.'
+  description: "Detailed information about a historical political Event."
   minLength: 1
   maxLength: 5000
   pattern: '^.*\S.*$'
@@ -49,7 +49,7 @@ Region:
   description: World Region.
   minLength: 10
   maxLength: 40
-  pattern: '^[A-Z_]+$'
+  pattern: "^[A-Z_]+$"
   x-extensible-enum:
     - EAST_ASIA_AND_PACIFIC
     - EUROPE_AND_CENTRAL_ASIA
@@ -59,19 +59,19 @@ Region:
     - SOUTH_ASIA
     - SUB_SAHARAN_AFRICA
   x-enumDescriptions:
-    EAST_ASIA_AND_PACIFIC: 'Countries in East Asia, Southeast Asia, and Pacific island regions.'
-    EUROPE_AND_CENTRAL_ASIA: 'Countries in Europe and Central Asia.'
-    LATIN_AMERICA_AND_CARIBBEAN: 'Countries in Latin America and Caribbean regions.'
-    MIDDLE_EAST_AND_NORTH_AFRICA: 'Countries in the Middle East and North Africa.'
-    NORTH_AMERICA: 'Countries in North America.'
-    SOUTH_ASIA: 'Countries in South Asia.'
-    SUB_SAHARAN_AFRICA: 'Countries in Sub-Saharan Africa.'
+    EAST_ASIA_AND_PACIFIC: "Countries in East Asia, Southeast Asia, and Pacific island regions."
+    EUROPE_AND_CENTRAL_ASIA: "Countries in Europe and Central Asia."
+    LATIN_AMERICA_AND_CARIBBEAN: "Countries in Latin America and Caribbean regions."
+    MIDDLE_EAST_AND_NORTH_AFRICA: "Countries in the Middle East and North Africa."
+    NORTH_AMERICA: "Countries in North America."
+    SOUTH_ASIA: "Countries in South Asia."
+    SUB_SAHARAN_AFRICA: "Countries in Sub-Saharan Africa."
 
 RegionList:
   type: array
-  description: 'List of World Regions to filter Events.'
+  description: "List of World Regions to filter Events."
   items:
-    $ref: '#/Region'
+    $ref: "#/Region"
   minItems: 0
   maxItems: 10
 
@@ -80,24 +80,24 @@ CountryCode:
   description: ISO 3166-1 alpha-3 country code (3 uppercase letters).
   minLength: 3
   maxLength: 3
-  pattern: '^[A-Z]{3}$'
-  example: 'SYR'
+  pattern: "^[A-Z]{3}$"
+  example: "SYR"
 
 CountryCodeList:
   type: array
-  description: 'List of Country Codes to filter Events.'
+  description: "List of Country Codes to filter Events."
   items:
-    $ref: '#/CountryCode'
+    $ref: "#/CountryCode"
   minItems: 0
   maxItems: 250
 
 Country:
   type: object
-  description: 'Information about a Country related to the Event.'
+  description: "Information about a Country related to the Event."
   properties:
     wikidataId:
       allOf:
-        - $ref: '#/WikidataId'
+        - $ref: "#/WikidataId"
         - example: "Q858"
     name:
       type: string
@@ -111,19 +111,19 @@ Country:
 
 CountryList:
   type: array
-  description: 'List of Countries related to the Event.'
+  description: "List of Countries related to the Event."
   items:
-    $ref: '#/Country'
+    $ref: "#/Country"
   minItems: 0
   maxItems: 200
 
 Location:
   type: object
-  description: 'Information about a Location related to the Event.'
+  description: "Information about a Location related to the Event."
   properties:
     wikidataId:
       allOf:
-        - $ref: '#/WikidataId'
+        - $ref: "#/WikidataId"
         - example: "Q858"
     name:
       type: string
@@ -136,7 +136,7 @@ Location:
       minLength: 7
       maxLength: 32
       pattern: '^-?\d{1,2}\.\d+,-?\d{1,3}\.\d+$'
-      example: '39.3112722,-102.2917972'
+      example: "39.3112722,-102.2917972"
   required:
     - wikidataId
     - name
@@ -144,62 +144,62 @@ Location:
 
 LocationList:
   type: array
-  description: 'List of Locations related to the Event.'
+  description: "List of Locations related to the Event."
   items:
-    $ref: '#/Location'
+    $ref: "#/Location"
   minItems: 0
   maxItems: 200
 
 DateTime:
   type: string
-  description: 'Event timestamp in UTC using ISO 8601 date-time format.'
+  description: "Event timestamp in UTC using ISO 8601 date-time format."
   minLength: 20
   maxLength: 35
   format: date-time
   pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$'
-  example: '2011-03-15T00:00:00Z'
+  example: "2011-03-15T00:00:00Z"
 
 EventTimeStateRelativeToNow:
   type: string
   description: Indicates whether event is in past, happens now or will occur in future.
   minLength: 4
   maxLength: 7
-  pattern: '^[A-Z_]+$'
+  pattern: "^[A-Z_]+$"
   x-extensible-enum:
     - PAST
     - ONGOING
     - FUTURE
   x-enumDescriptions:
-    PAST: 'The event has already completed.'
-    ONGOING: 'The event is currently in progress.'
-    FUTURE: 'The event is expected to happen in the future.'
+    PAST: "The event has already completed."
+    ONGOING: "The event is currently in progress."
+    FUTURE: "The event is expected to happen in the future."
 
 Event:
   type: object
-  description: 'Historical political Event.'
+  description: "Historical political Event."
   properties:
     type:
       allOf:
-        - $ref: '#/EventType'
+        - $ref: "#/EventType"
         - example: "WARFARE_AND_ARMED_CONFLICTS"
     wikidataId:
-      $ref: '#/WikidataId'
+      $ref: "#/WikidataId"
     name:
-      $ref: '#/EventName'
+      $ref: "#/EventName"
     description:
-      $ref: '#/EventDescription'
+      $ref: "#/EventDescription"
     regions:
-      $ref: '#/RegionList'
+      $ref: "#/RegionList"
     countries:
-      $ref: '#/CountryList'
+      $ref: "#/CountryList"
     locations:
-      $ref: '#/LocationList'
+      $ref: "#/LocationList"
     timeStateRelativeToNow:
-      $ref: '#/EventTimeStateRelativeToNow'
+      $ref: "#/EventTimeStateRelativeToNow"
     startDateTime:
-      $ref: '#/DateTime'
+      $ref: "#/DateTime"
     endDateTime:
-      $ref: '#/DateTime'
+      $ref: "#/DateTime"
   required:
     - type
     - wikidataId
@@ -209,14 +209,13 @@ Event:
 
 # Request Bodies
 
-
 # Response Bodies
 
 EventResponseBody:
   type: object
   properties:
     data:
-      $ref: '#/Event'
+      $ref: "#/Event"
   required:
     - data
 
@@ -226,11 +225,11 @@ EventListResponseBody:
     data:
       type: array
       items:
-        $ref: '#/Event'
+        $ref: "#/Event"
       minItems: 0
       maxItems: 1000
     pagination:
-      $ref: 'pagination.yaml#/Pagination'
+      $ref: "pagination.yaml#/Pagination"
   required:
     - data
     - pagination

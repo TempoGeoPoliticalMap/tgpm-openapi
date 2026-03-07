@@ -3,7 +3,7 @@
 Accept:
   name: Accept
   in: header
-  description: 'Default accept header'
+  description: "Default accept header"
   required: false
   schema:
     type: string
@@ -21,10 +21,10 @@ EventTypeListQueryParameter:
     </ul>
   required: false
   schema:
-    $ref: 'event.yaml#/EventTypeList'
+    $ref: "event.yaml#/EventTypeList"
   style: form
   explode: false
-  example: 'elections,war'
+  example: "elections,war"
 
 EventRegionListQueryParameter:
   name: regions
@@ -41,10 +41,10 @@ EventRegionListQueryParameter:
     </ul>
   required: false
   schema:
-    $ref: 'event.yaml#/RegionList'
+    $ref: "event.yaml#/RegionList"
   style: form
   explode: false
-  example: 'europe_and_central_asia,middle_east_and_north_africa'
+  example: "europe_and_central_asia,middle_east_and_north_africa"
 
 EventCountryListQueryParameter:
   name: countries
@@ -52,10 +52,10 @@ EventCountryListQueryParameter:
   description: Country code(s) to filter Events by.
   required: false
   schema:
-    $ref: 'event.yaml#/CountryCodeList'
+    $ref: "event.yaml#/CountryCodeList"
   style: form
   explode: false
-  example: 'fra,gbr'
+  example: "fra,gbr"
 
 TimeslotStartDateQueryParameter:
   name: timeslot_start
@@ -63,7 +63,7 @@ TimeslotStartDateQueryParameter:
   description: Timeslot Start Date/Time to filter by.
   required: false
   schema:
-    $ref: 'event.yaml#/DateTime'
+    $ref: "event.yaml#/DateTime"
 
 TimeslotEndDateQueryParameter:
   name: timeslot_end
@@ -71,12 +71,10 @@ TimeslotEndDateQueryParameter:
   description: Timeslot End Date/Time to filter by.
   required: false
   schema:
-    $ref: 'event.yaml#/DateTime'
-  example: '2022-05-30T18:20:00Z'
+    $ref: "event.yaml#/DateTime"
+  example: "2022-05-30T18:20:00Z"
 
 # Path Parameters
-
-
 
 # Model Shared Parameters
 

@@ -3,11 +3,11 @@ info:
   title: TempoGeoPolitical Map RESTful API
   version: 0.2.0
 servers:
-  - url: 'https://tgpm.world'
+  - url: "https://tgpm.world"
     description: Production
-  - url: 'https://staging.tgpm.world'
+  - url: "https://staging.tgpm.world"
     description: Staging
-  - url: 'http://localhost:8080'
+  - url: "http://localhost:8080"
     description: Local development
 tags:
   - name: Events
@@ -16,172 +16,169 @@ tags:
     description: Reference data and filter values for API clients.
 
 paths:
-
   # Events
   /v1/events:
-    $ref: 'api/v1/event.yaml#/EventList'
+    $ref: "api/v1/event.yaml#/EventList"
   /v2/events:
-    $ref: 'api/v2/event.yaml#/EventList'
+    $ref: "api/v2/event.yaml#/EventList"
   /v2/metadata/event-types:
-    $ref: 'api/v2/metadata.yaml#/EventTypeMetadataList'
+    $ref: "api/v2/metadata.yaml#/EventTypeMetadataList"
   /v2/metadata/regions:
-    $ref: 'api/v2/metadata.yaml#/RegionMetadataList'
+    $ref: "api/v2/metadata.yaml#/RegionMetadataList"
   /v2/metadata/country-codes:
-    $ref: 'api/v2/metadata.yaml#/CountryCodeMetadataList'
+    $ref: "api/v2/metadata.yaml#/CountryCodeMetadataList"
 
 components:
-
   schemas:
-
     # OBJECTS (V1)
     V1EventType:
-      $ref: 'schema/v1/event.yaml#/EventType'
+      $ref: "schema/v1/event.yaml#/EventType"
     V1EventTypeList:
-      $ref: 'schema/v1/event.yaml#/EventTypeList'
+      $ref: "schema/v1/event.yaml#/EventTypeList"
     V1WikidataId:
-      $ref: 'schema/v1/event.yaml#/WikidataId'
+      $ref: "schema/v1/event.yaml#/WikidataId"
     V1EventName:
-      $ref: 'schema/v1/event.yaml#/EventName'
+      $ref: "schema/v1/event.yaml#/EventName"
     V1Region:
-      $ref: 'schema/v1/event.yaml#/Region'
+      $ref: "schema/v1/event.yaml#/Region"
     V1RegionList:
-      $ref: 'schema/v1/event.yaml#/RegionList'
+      $ref: "schema/v1/event.yaml#/RegionList"
     V1CountryCode:
-      $ref: 'schema/v1/event.yaml#/CountryCode'
+      $ref: "schema/v1/event.yaml#/CountryCode"
     V1CountryCodeList:
-      $ref: 'schema/v1/event.yaml#/CountryCodeList'
+      $ref: "schema/v1/event.yaml#/CountryCodeList"
     V1Country:
-      $ref: 'schema/v1/event.yaml#/Country'
+      $ref: "schema/v1/event.yaml#/Country"
     V1CountryList:
-      $ref: 'schema/v1/event.yaml#/CountryList'
+      $ref: "schema/v1/event.yaml#/CountryList"
     V1Location:
-      $ref: 'schema/v1/event.yaml#/Location'
+      $ref: "schema/v1/event.yaml#/Location"
     V1LocationList:
-      $ref: 'schema/v1/event.yaml#/LocationList'
+      $ref: "schema/v1/event.yaml#/LocationList"
     V1DateTime:
-      $ref: 'schema/v1/event.yaml#/DateTime'
+      $ref: "schema/v1/event.yaml#/DateTime"
     V1Event:
-      $ref: 'schema/v1/event.yaml#/Event'
+      $ref: "schema/v1/event.yaml#/Event"
     V1EventResponseBody:
-      $ref: 'schema/v1/event.yaml#/EventResponseBody'
+      $ref: "schema/v1/event.yaml#/EventResponseBody"
     V1EventListResponseBody:
-      $ref: 'schema/v1/event.yaml#/EventListResponseBody'
+      $ref: "schema/v1/event.yaml#/EventListResponseBody"
     V1EventTimeStateRelativeToNow:
-      $ref: 'schema/v1/event.yaml#/EventTimeStateRelativeToNow'
+      $ref: "schema/v1/event.yaml#/EventTimeStateRelativeToNow"
 
     # OBJECTS (V2)
     V2EventType:
-      $ref: 'schema/v2/event.yaml#/EventType'
+      $ref: "schema/v2/event.yaml#/EventType"
     V2EventTypeList:
-      $ref: 'schema/v2/event.yaml#/EventTypeList'
+      $ref: "schema/v2/event.yaml#/EventTypeList"
     V2WikidataId:
-      $ref: 'schema/v2/event.yaml#/WikidataId'
+      $ref: "schema/v2/event.yaml#/WikidataId"
     V2EventName:
-      $ref: 'schema/v2/event.yaml#/EventName'
+      $ref: "schema/v2/event.yaml#/EventName"
     V2EventDescription:
-      $ref: 'schema/v2/event.yaml#/EventDescription'
+      $ref: "schema/v2/event.yaml#/EventDescription"
     V2Region:
-      $ref: 'schema/v2/event.yaml#/Region'
+      $ref: "schema/v2/event.yaml#/Region"
     V2RegionList:
-      $ref: 'schema/v2/event.yaml#/RegionList'
+      $ref: "schema/v2/event.yaml#/RegionList"
     V2CountryCode:
-      $ref: 'schema/v2/event.yaml#/CountryCode'
+      $ref: "schema/v2/event.yaml#/CountryCode"
     V2CountryCodeList:
-      $ref: 'schema/v2/event.yaml#/CountryCodeList'
+      $ref: "schema/v2/event.yaml#/CountryCodeList"
     V2Country:
-      $ref: 'schema/v2/event.yaml#/Country'
+      $ref: "schema/v2/event.yaml#/Country"
     V2CountryList:
-      $ref: 'schema/v2/event.yaml#/CountryList'
+      $ref: "schema/v2/event.yaml#/CountryList"
     V2Location:
-      $ref: 'schema/v2/event.yaml#/Location'
+      $ref: "schema/v2/event.yaml#/Location"
     V2LocationList:
-      $ref: 'schema/v2/event.yaml#/LocationList'
+      $ref: "schema/v2/event.yaml#/LocationList"
     V2DateTime:
-      $ref: 'schema/v2/event.yaml#/DateTime'
+      $ref: "schema/v2/event.yaml#/DateTime"
     V2Event:
-      $ref: 'schema/v2/event.yaml#/Event'
+      $ref: "schema/v2/event.yaml#/Event"
     V2EventResponseBody:
-      $ref: 'schema/v2/event.yaml#/EventResponseBody'
+      $ref: "schema/v2/event.yaml#/EventResponseBody"
     V2EventListResponseBody:
-      $ref: 'schema/v2/event.yaml#/EventListResponseBody'
+      $ref: "schema/v2/event.yaml#/EventListResponseBody"
     V2EventTimeStateRelativeToNow:
-      $ref: 'schema/v2/event.yaml#/EventTimeStateRelativeToNow'
+      $ref: "schema/v2/event.yaml#/EventTimeStateRelativeToNow"
     V2Pagination:
-      $ref: 'schema/v2/pagination.yaml#/Pagination'
+      $ref: "schema/v2/pagination.yaml#/Pagination"
     V2EventTypeMetadataItem:
-      $ref: 'schema/v2/metadata.yaml#/EventTypeMetadataItem'
+      $ref: "schema/v2/metadata.yaml#/EventTypeMetadataItem"
     V2EventTypeMetadataListResponseBody:
-      $ref: 'schema/v2/metadata.yaml#/EventTypeMetadataListResponseBody'
+      $ref: "schema/v2/metadata.yaml#/EventTypeMetadataListResponseBody"
     V2RegionMetadataItem:
-      $ref: 'schema/v2/metadata.yaml#/RegionMetadataItem'
+      $ref: "schema/v2/metadata.yaml#/RegionMetadataItem"
     V2RegionMetadataListResponseBody:
-      $ref: 'schema/v2/metadata.yaml#/RegionMetadataListResponseBody'
+      $ref: "schema/v2/metadata.yaml#/RegionMetadataListResponseBody"
     V2CountryCodeMetadataItem:
-      $ref: 'schema/v2/metadata.yaml#/CountryCodeMetadataItem'
+      $ref: "schema/v2/metadata.yaml#/CountryCodeMetadataItem"
     V2CountryCodeMetadataListResponseBody:
-      $ref: 'schema/v2/metadata.yaml#/CountryCodeMetadataListResponseBody'
+      $ref: "schema/v2/metadata.yaml#/CountryCodeMetadataListResponseBody"
 
     # ERRORS (V1)
     V1BasicErrorObject:
-      $ref: 'schema/v1/error.yaml#/BasicErrorObject'
+      $ref: "schema/v1/error.yaml#/BasicErrorObject"
 
     V1Error400:
-      $ref: 'schema/v1/error.yaml#/Error400'
+      $ref: "schema/v1/error.yaml#/Error400"
     V1Error401:
-      $ref: 'schema/v1/error.yaml#/Error401'
+      $ref: "schema/v1/error.yaml#/Error401"
     V1Error403:
-      $ref: 'schema/v1/error.yaml#/Error403'
+      $ref: "schema/v1/error.yaml#/Error403"
     V1Error404:
-      $ref: 'schema/v1/error.yaml#/Error404'
+      $ref: "schema/v1/error.yaml#/Error404"
     V1Error406:
-      $ref: 'schema/v1/error.yaml#/Error406'
+      $ref: "schema/v1/error.yaml#/Error406"
     V1Error409:
-      $ref: 'schema/v1/error.yaml#/Error409'
+      $ref: "schema/v1/error.yaml#/Error409"
     V1Error422:
-      $ref: 'schema/v1/error.yaml#/Error422'
+      $ref: "schema/v1/error.yaml#/Error422"
     V1Error429:
-      $ref: 'schema/v1/error.yaml#/Error429'
+      $ref: "schema/v1/error.yaml#/Error429"
 
     # ERRORS (V2)
     V2BasicErrorObject:
-      $ref: 'schema/v2/error.yaml#/BasicErrorObject'
+      $ref: "schema/v2/error.yaml#/BasicErrorObject"
     V2Error400:
-      $ref: 'schema/v2/error.yaml#/Error400'
+      $ref: "schema/v2/error.yaml#/Error400"
     V2Error401:
-      $ref: 'schema/v2/error.yaml#/Error401'
+      $ref: "schema/v2/error.yaml#/Error401"
     V2Error403:
-      $ref: 'schema/v2/error.yaml#/Error403'
+      $ref: "schema/v2/error.yaml#/Error403"
     V2Error404:
-      $ref: 'schema/v2/error.yaml#/Error404'
+      $ref: "schema/v2/error.yaml#/Error404"
     V2Error406:
-      $ref: 'schema/v2/error.yaml#/Error406'
+      $ref: "schema/v2/error.yaml#/Error406"
     V2Error409:
-      $ref: 'schema/v2/error.yaml#/Error409'
+      $ref: "schema/v2/error.yaml#/Error409"
     V2Error422:
-      $ref: 'schema/v2/error.yaml#/Error422'
+      $ref: "schema/v2/error.yaml#/Error422"
     V2Error429:
-      $ref: 'schema/v2/error.yaml#/Error429'
+      $ref: "schema/v2/error.yaml#/Error429"
 
   parameters:
     # SHARED (V1)
     V1Accept:
-      $ref: 'schema/v1/parameters.yaml#/Accept'
+      $ref: "schema/v1/parameters.yaml#/Accept"
     # SHARED (V2)
     V2Accept:
-      $ref: 'schema/v2/parameters.yaml#/Accept'
+      $ref: "schema/v2/parameters.yaml#/Accept"
     V2PageQueryParameter:
-      $ref: 'schema/v2/parameters.yaml#/PageQueryParameter'
+      $ref: "schema/v2/parameters.yaml#/PageQueryParameter"
     V2PageSizeQueryParameter:
-      $ref: 'schema/v2/parameters.yaml#/PageSizeQueryParameter'
+      $ref: "schema/v2/parameters.yaml#/PageSizeQueryParameter"
     V2EventTypeListQueryParameter:
-      $ref: 'schema/v2/parameters.yaml#/EventTypeListQueryParameter'
+      $ref: "schema/v2/parameters.yaml#/EventTypeListQueryParameter"
     V2EventRegionListQueryParameter:
-      $ref: 'schema/v2/parameters.yaml#/EventRegionListQueryParameter'
+      $ref: "schema/v2/parameters.yaml#/EventRegionListQueryParameter"
     V2EventCountryListQueryParameter:
-      $ref: 'schema/v2/parameters.yaml#/EventCountryListQueryParameter'
+      $ref: "schema/v2/parameters.yaml#/EventCountryListQueryParameter"
     V2CountryCodeSearchQueryParameter:
-      $ref: 'schema/v2/parameters.yaml#/CountryCodeSearchQueryParameter'
+      $ref: "schema/v2/parameters.yaml#/CountryCodeSearchQueryParameter"
     V2TimeslotStartDateQueryParameter:
-      $ref: 'schema/v2/parameters.yaml#/TimeslotStartDateQueryParameter'
+      $ref: "schema/v2/parameters.yaml#/TimeslotStartDateQueryParameter"
     V2TimeslotEndDateQueryParameter:
-      $ref: 'schema/v2/parameters.yaml#/TimeslotEndDateQueryParameter'
+      $ref: "schema/v2/parameters.yaml#/TimeslotEndDateQueryParameter"
