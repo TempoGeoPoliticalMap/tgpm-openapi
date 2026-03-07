@@ -359,7 +359,7 @@ components:
     EventTypeListQueryParameter:
       name: types
       in: query
-      description: Type(s) of an Event:<br> <ul> <li>`WARFARE_AND_ARMED_CONFLICTS` - Armed hostilities, military operations, and violent conflict between organised actors.</li> </ul>
+      description: Type(s) of an Event:<br> <ul> <li>`GEOPOLITICAL_GROUP` - Political grouping of states with shared geopolitical interests.</li> <li>`INTERNATIONAL_ORGANISATION` - Intergovernmental organisation operating across multiple countries.</li> <li>`MILITARY_ALLIANCE` - Formal military alliance between states.</li> <li>`MULTINATIONAL_MILITARY_COALITION` - Coalition of multiple countries formed for military operations.</li> <li>`POLITICAL_CONFERENCE` - Formal political conference involving state or institutional actors.</li> <li>`POLITICAL_CRISIS` - Significant political instability or confrontation.</li> <li>`POLITICAL_MURDER` - Politically motivated assassination or killing.</li> <li>`SOURCE_OF_INTERNATIONAL_LAW` - Treaty, convention, or other recognised source of international law.</li> <li>`SUPRANATIONAL_UNION` - Union in which member states delegate authority to shared institutions.</li> <li>`WARFARE_AND_ARMED_CONFLICTS` - Armed hostilities, military operations, and violent conflict between organised actors.</li> </ul>
       required: false
       schema:
         type: array
@@ -368,6 +368,7 @@ components:
         minItems: 0
         maxItems: 1000
         example:
+          - GEOPOLITICAL_GROUP
           - WARFARE_AND_ARMED_CONFLICTS
       style: form
       explode: false
@@ -564,8 +565,26 @@ components:
       maxLength: 100
       pattern: ^[A-Z][A-Z0-9_]*$
       enum:
+        - GEOPOLITICAL_GROUP
+        - INTERNATIONAL_ORGANISATION
+        - MILITARY_ALLIANCE
+        - MULTINATIONAL_MILITARY_COALITION
+        - POLITICAL_CONFERENCE
+        - POLITICAL_CRISIS
+        - POLITICAL_MURDER
+        - SOURCE_OF_INTERNATIONAL_LAW
+        - SUPRANATIONAL_UNION
         - WARFARE_AND_ARMED_CONFLICTS
       x-enumDescriptions:
+        GEOPOLITICAL_GROUP: Political grouping of states with shared geopolitical interests.
+        INTERNATIONAL_ORGANISATION: Intergovernmental organisation operating across multiple countries.
+        MILITARY_ALLIANCE: Formal military alliance between states.
+        MULTINATIONAL_MILITARY_COALITION: Coalition of multiple countries formed for military operations.
+        POLITICAL_CONFERENCE: Formal political conference involving state or institutional actors.
+        POLITICAL_CRISIS: Significant political instability or confrontation.
+        POLITICAL_MURDER: Politically motivated assassination or killing.
+        SOURCE_OF_INTERNATIONAL_LAW: Treaty, convention, or other recognised source of international law.
+        SUPRANATIONAL_UNION: Union in which member states delegate authority to shared institutions.
         WARFARE_AND_ARMED_CONFLICTS: Armed hostilities, military operations, and violent conflict between organised actors.
     Region:
       type: string
@@ -806,6 +825,12 @@ components:
           minItems: 0
           maxItems: 1000
           example:
+            - code: GEOPOLITICAL_GROUP
+              name: Geopolitical Group
+              description: Political grouping of states with shared geopolitical interests.
+            - code: INTERNATIONAL_ORGANISATION
+              name: International Organisation
+              description: Intergovernmental organisation operating across multiple countries.
             - code: WARFARE_AND_ARMED_CONFLICTS
               name: Warfare and Armed Conflicts
               description: Armed hostilities, military operations, and violent conflict between organised actors.
