@@ -1,0 +1,150 @@
+# Header Parameters
+
+Accept:
+  name: Accept
+  in: header
+  description: 'Default accept header'
+  required: false
+  schema:
+    type: string
+  example: "application/json"
+
+# Query Parameters
+
+PageQueryParameter:
+  name: page
+  in: query
+  description: Page number (1-based index).
+  required: false
+  schema:
+    type: integer
+    format: int32
+    minimum: 1
+    default: 1
+  example: 1
+
+PageSizeQueryParameter:
+  name: pageSize
+  in: query
+  description: Number of items per page.
+  required: false
+  schema:
+    type: integer
+    format: int32
+    minimum: 1
+    maximum: 1000
+    default: 100
+  example: 100
+
+EventTypeListQueryParameter:
+  name: types
+  in: query
+  description: Type(s) of an Event:<br>
+    <ul>
+    <li>`WARFARE_AND_ARMED_CONFLICTS` - Armed hostilities, military operations, and violent conflict between organised actors.</li>
+    </ul>
+  required: false
+  schema:
+    type: array
+    items:
+      $ref: 'event.yaml#/EventType'
+    minItems: 0
+    maxItems: 1000
+    example:
+      - WARFARE_AND_ARMED_CONFLICTS
+  style: form
+  explode: false
+
+EventRegionListQueryParameter:
+  name: regions
+  in: query
+  description: World Regions.<br>
+    <ul>
+    <li>`EAST_ASIA_AND_PACIFIC`</li>
+    <li>`EUROPE_AND_CENTRAL_ASIA`</li>
+    <li>`LATIN_AMERICA_AND_CARIBBEAN`</li>
+    <li>`MIDDLE_EAST_AND_NORTH_AFRICA`</li>
+    <li>`NORTH_AMERICA`</li>
+    <li>`SOUTH_ASIA`</li>
+    <li>`SUB_SAHARAN_AFRICA`</li>
+    </ul>
+  required: false
+  schema:
+    type: array
+    items:
+      type: string
+      enum:
+        - EAST_ASIA_AND_PACIFIC
+        - EUROPE_AND_CENTRAL_ASIA
+        - LATIN_AMERICA_AND_CARIBBEAN
+        - MIDDLE_EAST_AND_NORTH_AFRICA
+        - NORTH_AMERICA
+        - SOUTH_ASIA
+        - SUB_SAHARAN_AFRICA
+    minItems: 0
+    maxItems: 10
+    example:
+      - EUROPE_AND_CENTRAL_ASIA
+      - MIDDLE_EAST_AND_NORTH_AFRICA
+  style: form
+  explode: false
+
+EventCountryListQueryParameter:
+  name: countries
+  in: query
+  description: Country code(s) to filter Events by.
+  required: false
+  schema:
+    type: array
+    items:
+      type: string
+      minLength: 3
+      maxLength: 3
+      pattern: '^[A-Z]{3}$'
+    minItems: 0
+    maxItems: 250
+    example:
+      - FRA
+      - GBR
+  style: form
+  explode: false
+
+TimeslotStartDateQueryParameter:
+  name: timeslot_start
+  in: query
+  description: Timeslot start date-time in UTC (ISO 8601) to filter by.
+  required: false
+  schema:
+    $ref: 'event.yaml#/DateTime'
+  example: '2022-05-01T00:00:00Z'
+
+TimeslotEndDateQueryParameter:
+  name: timeslot_end
+  in: query
+  description: Timeslot end date-time in UTC (ISO 8601) to filter by.
+  required: false
+  schema:
+    $ref: 'event.yaml#/DateTime'
+  example: '2022-05-30T18:20:00Z'
+
+CountryCodeSearchQueryParameter:
+  name: q
+  in: query
+  description: Case-insensitive search query for country name or country code.
+  required: false
+  schema:
+    type: string
+    minLength: 1
+    maxLength: 120
+    pattern: '^.*\S.*$'
+  example: 'united'
+
+# Path Parameters
+
+
+
+# Model Shared Parameters
+
+ResourceId:
+  type: string
+  example: a1

@@ -7,15 +7,6 @@ EventList:
       - Events
     parameters:
       - $ref: '../../schema/v1/parameters.yaml#/Accept'
-    #      TODO TPGM-1 To impl filtration by type
-    #      - $ref: '../../schema/v1/parameters.yaml#/EventTypeListQueryParameter'
-    #      TODO TPGM-7 To impl filtration by Regions
-    #      - $ref: '../../schema/v1/parameters.yaml#/EventRegionListQueryParameter'
-    #      TODO TPGM-8 To impl filtration by Countries
-    #      - $ref: '../../schema/v1/parameters.yaml#/EventCountryListQueryParameter'
-    #      TODO TPGM-8 To impl filtration by Date
-    #      - $ref: '../../schema/v1/parameters.yaml#/TimeslotStartDateQueryParameter'
-    #      - $ref: '../../schema/v1/parameters.yaml#/TimeslotEndDateQueryParameter'
     security: [ ]
     responses:
       '200':

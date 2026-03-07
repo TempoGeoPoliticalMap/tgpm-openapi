@@ -1,0 +1,65 @@
+# /v2/events:
+EventList:
+  get:
+    operationId: v2_events_get
+    summary: "List of Historical Political Events."
+    tags:
+      - Events
+    parameters:
+      - $ref: '../../schema/v2/parameters.yaml#/Accept'
+      - $ref: '../../schema/v2/parameters.yaml#/PageQueryParameter'
+      - $ref: '../../schema/v2/parameters.yaml#/PageSizeQueryParameter'
+      - $ref: '../../schema/v2/parameters.yaml#/EventTypeListQueryParameter'
+      - $ref: '../../schema/v2/parameters.yaml#/EventRegionListQueryParameter'
+      - $ref: '../../schema/v2/parameters.yaml#/EventCountryListQueryParameter'
+      - $ref: '../../schema/v2/parameters.yaml#/TimeslotStartDateQueryParameter'
+      - $ref: '../../schema/v2/parameters.yaml#/TimeslotEndDateQueryParameter'
+    responses:
+      '200':
+        description: Paginated list of historical political events matching the provided filters.
+        content:
+          application/json:
+            schema:
+              $ref: '../../schema/v2/event.yaml#/EventListResponseBody'
+      '400':
+        description: Bad request
+        content:
+          application/json:
+            schema:
+              $ref: '../../schema/v2/error.yaml#/Error400'
+      '401':
+        description: Unauthorized
+        content:
+          application/json:
+            schema:
+              $ref: '../../schema/v2/error.yaml#/Error401'
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: '../../schema/v2/error.yaml#/Error403'
+      '404':
+        description: Not Found
+        content:
+          application/json:
+            schema:
+              $ref: '../../schema/v2/error.yaml#/Error404'
+      '406':
+        description: Not Acceptable
+        content:
+          application/json:
+            schema:
+              $ref: '../../schema/v2/error.yaml#/Error406'
+      '429':
+        description: Too Many Requests
+        content:
+          application/json:
+            schema:
+              $ref: '../../schema/v2/error.yaml#/Error429'
+      '500':
+        description: Internal Server Error
+        content:
+          application/json:
+            schema:
+              $ref: '../../schema/v2/error.yaml#/BasicErrorObject'

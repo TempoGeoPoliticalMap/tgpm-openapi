@@ -3,8 +3,6 @@
 EventType:
   type: string
   description: Type of an Event.
-#  enum:
-#    - WARFARE_AND_ARMED_CONFLICTS
 
 EventTypeList:
   type: array
@@ -22,11 +20,6 @@ EventName:
   type: string
   description: 'Name of a historical political Event.'
   example: 'Syrian Civil War'
-
-#EventDescription:
-#  type: string
-#  description: 'Detailed information about a historical political Event.'
-#  example: "The Syrian civil war is an ongoing multi-sided civil war in Syria fought between the Ba'athist Syrian Arab Republic led by Syrian President Bashar al-Assad, along with domestic and foreign allies, and various domestic and foreign forces opposing both the Syrian government and each other in varying combinations. The war is currently the second deadliest of the 21st century. "
 
 Region:
   type: string
@@ -103,15 +96,10 @@ DateTime:
   type: string
   description: 'Event timestamp; can be time or date, as well as month or year.'
   format: dateTime
-#  example: "2011-03-15"
 
 EventTimeStateRelativeToNow:
   type: string
   description: Indicates wherether event is in past, happens now or will occur in future.
-#  enum:
-#    - PAST
-#    - ONGOING
-#    - FUTURE
 
 Event:
   type: object
@@ -126,21 +114,6 @@ Event:
         - $ref: '#/WikidataId'
     name:
       $ref: '#/EventName'
-#    description:
-#      $ref: '#/EventDescription'
-#    countries:
-#      allOf:
-#        - $ref: '#/CountryList'
-#        - example:
-#            - wikidataId: "Q858"
-#              name: "Syria"
-#    locations:
-#      allOf:
-#        - $ref: '#/LocationList'
-#        - example:
-#            - wikidataId: "Q858"
-#              name: "Syria"
-#              coodrinate: "39.3112722,-102.2917972"
     timeStateRelativeToNow:
       allOf:
         - $ref: '#/EventTimeStateRelativeToNow'
@@ -149,10 +122,6 @@ Event:
       allOf:
         - $ref: '#/DateTime'
         - example: 2011-03-15
-#    endTime:
-#      allOf:
-#        - $ref: '#/DateTime'
-#        - example: null
   required:
     - type
     - wikidataId
