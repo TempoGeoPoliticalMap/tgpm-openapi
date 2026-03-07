@@ -1,10 +1,3 @@
 /tgpm-openapi.iml
-/.idea/codeStyles/codeStyleConfig.xml
-/.idea/codeStyles/Project.xml
-/.idea/inspectionProfiles/profiles_settings.xml
-/.idea/inspectionProfiles/Project_Default.xml
-/.idea/misc.xml
-/.idea/modules.xml
-/.idea/swagger-settings.xml
-/.idea/tgpm-openapi.iml
-/.idea/vcs.xml
+/.idea/*
+/node_modules

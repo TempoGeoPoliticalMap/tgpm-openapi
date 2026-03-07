@@ -1,120 +1,40 @@
 openapi: 3.0.3
 info:
   title: TempoGeoPolitical Map RESTful API
-  version: 0.0.1
+  description: API for querying historical political events and metadata filter values.
+  version: 0.2.0
+  contact:
+    name: TempoGeoPolitical Map API Team
 servers:
-  #  TODO TGPM-5
-  - url: 'https://tgpm.world'
+  - url: "https://tgpm.world"
     description: Production
-security: [ ]
-#  - JWT: [ ]
+  - url: "http://localhost:8080"
+    description: Local development
 tags:
   - name: Events
     description: Historical Political Events APIs
+  - name: Metadata
+    description: Reference data and filter values for API clients.
 
 paths:
-
   # Events
   /v1/events:
-    $ref: 'api/v1/event.yaml#/EventList'
+    $ref: "api/v1/event.yaml#/EventList"
+  /v2/events:
+    $ref: "api/v2/event.yaml#/EventList"
+  /v2/metadata/event-types:
+    $ref: "api/v2/metadata.yaml#/EventTypeMetadataList"
+  /v2/metadata/regions:
+    $ref: "api/v2/metadata.yaml#/RegionMetadataList"
+  /v2/metadata/country-codes:
+    $ref: "api/v2/metadata.yaml#/CountryCodeMetadataList"
 
 components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
 
-  schemas:
-
-    # OBJECTS
-    EventType:
-      $ref: 'schema/v1/event.yaml#/EventType'
-    EventTypeList:
-      $ref: 'schema/v1/event.yaml#/EventTypeList'
-    WikidataId:
-      $ref: 'schema/v1/event.yaml#/WikidataId'
-    EventName:
-      $ref: 'schema/v1/event.yaml#/EventName'
-    Region:
-      $ref: 'schema/v1/event.yaml#/Region'
-    RegionList:
-      $ref: 'schema/v1/event.yaml#/RegionList'
-    CountryCode:
-      $ref: 'schema/v1/event.yaml#/CountryCode'
-    CountryCodeList:
-      $ref: 'schema/v1/event.yaml#/CountryCodeList'
-    Country:
-      $ref: 'schema/v1/event.yaml#/Country'
-    CountryList:
-      $ref: 'schema/v1/event.yaml#/CountryList'
-    Location:
-      $ref: 'schema/v1/event.yaml#/Location'
-    LocationList:
-      $ref: 'schema/v1/event.yaml#/LocationList'
-    DateTime:
-      $ref: 'schema/v1/event.yaml#/DateTime'
-    Event:
-      $ref: 'schema/v1/event.yaml#/Event'
-    EventResponseBody:
-      $ref: 'schema/v1/event.yaml#/EventResponseBody'
-    EventListResponseBody:
-      $ref: 'schema/v1/event.yaml#/EventListResponseBody'
-    EventTimeStateRelativeToNow:
-      $ref: 'schema/v1/event.yaml#/EventTimeStateRelativeToNow'
-
-    # ERRORS
-    #    ErrorObjects:
-    #      $ref: 'schema/v1/error.yaml#/ErrorObjects'
-    BasicErrorObject:
-      $ref: 'schema/v1/error.yaml#/BasicErrorObject'
-
-    Error400:
-      $ref: 'schema/v1/error.yaml#/Error400'
-    Error401:
-      $ref: 'schema/v1/error.yaml#/Error401'
-    Error403:
-      $ref: 'schema/v1/error.yaml#/Error403'
-    Error404:
-      $ref: 'schema/v1/error.yaml#/Error404'
-    Error406:
-      $ref: 'schema/v1/error.yaml#/Error406'
-    Error409:
-      $ref: 'schema/v1/error.yaml#/Error409'
-    Error422:
-      $ref: 'schema/v1/error.yaml#/Error422'
-    Error429:
-      $ref: 'schema/v1/error.yaml#/Error429'
-
-    # PROPERTIES
-    # None
-
-  parameters:
-    Accept:
-      $ref: 'schema/v1/parameters.yaml#/Accept'
-    #    TODO TPGM-1 To impl filtration by type
-    #    EventTypeListQueryParameter:
-    #      $ref: 'schema/v1/parameters.yaml#/EventTypeListQueryParameter'
-    #    TODO TPGM-7 To impl filtration by Regions
-    #    EventRegionListQueryParameter:
-    #      $ref: 'schema/v1/parameters.yaml#/EventRegionListQueryParameter'
-    #    TODO TPGM-8 To impl filtration by Countries
-    #    EventCountryListQueryParameter:
-    #      $ref: 'schema/v1/parameters.yaml#/EventCountryListQueryParameter'
-    #    TODO TPGM-8 To impl filtration by Date
-    #    TimeslotStartDateQueryParameter:
-    #      $ref: 'schema/v1/parameters.yaml#/TimeslotStartDateQueryParameter'
-    #    TimeslotEndDateQueryParameter:
-    #      $ref: 'schema/v1/parameters.yaml#/TimeslotStartDateQueryParameter'
-
-    # Path Parameters
-    # None
-
-#  securitySchemes:
-#
-#    JWT:
-#      type: http
-#      scheme: bearer
-#      bearerFormat: JWT
-#      description: Access Token
-#
-#    JWTRefresh:
-#      type: http
-#      scheme: bearer
-#      bearerFormat: JWT
-#      description: Refresh Token
+security:
+  - BearerAuth: []
