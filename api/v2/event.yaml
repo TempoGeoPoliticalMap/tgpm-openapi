@@ -3,6 +3,7 @@ EventList:
   get:
     operationId: v2_events_get
     summary: "List of Historical Political Events."
+    description: Returns a paginated list of historical political events filtered by type, region, country, and time range.
     tags:
       - Events
     parameters:

@@ -7,7 +7,7 @@ EventType:
   minLength: 3
   maxLength: 100
   pattern: "^[A-Z][A-Z0-9_]*$"
-  x-extensible-enum:
+  enum:
     - WARFARE_AND_ARMED_CONFLICTS
   x-enumDescriptions:
     WARFARE_AND_ARMED_CONFLICTS: "Armed hostilities, military operations, and violent conflict between organised actors."
@@ -50,7 +50,7 @@ Region:
   minLength: 10
   maxLength: 40
   pattern: "^[A-Z_]+$"
-  x-extensible-enum:
+  enum:
     - EAST_ASIA_AND_PACIFIC
     - EUROPE_AND_CENTRAL_ASIA
     - LATIN_AMERICA_AND_CARIBBEAN
@@ -165,7 +165,7 @@ EventTimeStateRelativeToNow:
   minLength: 4
   maxLength: 7
   pattern: "^[A-Z_]+$"
-  x-extensible-enum:
+  enum:
     - PAST
     - ONGOING
     - FUTURE

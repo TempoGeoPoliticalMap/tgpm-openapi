@@ -3,6 +3,7 @@ EventTypeMetadataList:
   get:
     operationId: v2_metadata_event_types_get
     summary: "List available event type filter values."
+    description: Returns all event type values available for the `types` filter.
     tags:
       - Metadata
     parameters:
@@ -62,6 +63,7 @@ RegionMetadataList:
   get:
     operationId: v2_metadata_regions_get
     summary: "List available region filter values."
+    description: Returns all region values available for the `regions` filter.
     tags:
       - Metadata
     parameters:
@@ -121,6 +123,7 @@ CountryCodeMetadataList:
   get:
     operationId: v2_metadata_country_codes_get
     summary: "List available country code filter values."
+    description: Returns a paginated list of country code values available for the `countries` filter.
     tags:
       - Metadata
     parameters:

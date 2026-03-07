@@ -3,11 +3,11 @@ EventList:
   get:
     operationId: v1_events_get
     summary: "List of Historical Political Events."
+    description: Returns a list of historical political events for API v1.
     tags:
       - Events
     parameters:
       - $ref: "../../schema/v1/parameters.yaml#/Accept"
-    security: []
     responses:
       "200":
         description: ok

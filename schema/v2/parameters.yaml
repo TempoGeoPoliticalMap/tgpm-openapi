@@ -72,15 +72,7 @@ EventRegionListQueryParameter:
   schema:
     type: array
     items:
-      type: string
-      enum:
-        - EAST_ASIA_AND_PACIFIC
-        - EUROPE_AND_CENTRAL_ASIA
-        - LATIN_AMERICA_AND_CARIBBEAN
-        - MIDDLE_EAST_AND_NORTH_AFRICA
-        - NORTH_AMERICA
-        - SOUTH_ASIA
-        - SUB_SAHARAN_AFRICA
+      $ref: "event.yaml#/Region"
     minItems: 0
     maxItems: 10
     example:
