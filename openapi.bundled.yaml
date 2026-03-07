@@ -26,56 +26,56 @@ paths:
       tags:
         - Events
       parameters:
-        - $ref: "#/components/parameters/Accept"
+        - $ref: '#/components/parameters/Accept'
       responses:
-        "200":
+        '200':
           description: ok
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/EventListResponseBody"
-        "400":
+                $ref: '#/components/schemas/EventListResponseBody'
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error400"
-        "401":
+                $ref: '#/components/schemas/Error400'
+        '401':
           description: Unauthorized
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error401"
-        "403":
+                $ref: '#/components/schemas/Error401'
+        '403':
           description: Forbidden
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error403"
-        "404":
+                $ref: '#/components/schemas/Error403'
+        '404':
           description: Not Found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error404"
-        "406":
+                $ref: '#/components/schemas/Error404'
+        '406':
           description: Not Acceptable
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error406"
-        "429":
+                $ref: '#/components/schemas/Error406'
+        '429':
           description: Too Many Requests
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error429"
+                $ref: '#/components/schemas/Error429'
         default:
           description: Unsuccessful Operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BasicErrorObject"
+                $ref: '#/components/schemas/BasicErrorObject'
   /v2/events:
     get:
       operationId: v2_events_get
@@ -84,63 +84,63 @@ paths:
       tags:
         - Events
       parameters:
-        - $ref: "#/components/parameters/Accept"
-        - $ref: "#/components/parameters/PageQueryParameter"
-        - $ref: "#/components/parameters/PageSizeQueryParameter"
-        - $ref: "#/components/parameters/EventTypeListQueryParameter"
-        - $ref: "#/components/parameters/EventRegionListQueryParameter"
-        - $ref: "#/components/parameters/EventCountryListQueryParameter"
-        - $ref: "#/components/parameters/TimeslotStartDateQueryParameter"
-        - $ref: "#/components/parameters/TimeslotEndDateQueryParameter"
+        - $ref: '#/components/parameters/Accept'
+        - $ref: '#/components/parameters/PageQueryParameter'
+        - $ref: '#/components/parameters/PageSizeQueryParameter'
+        - $ref: '#/components/parameters/EventTypeListQueryParameter'
+        - $ref: '#/components/parameters/EventRegionListQueryParameter'
+        - $ref: '#/components/parameters/EventCountryListQueryParameter'
+        - $ref: '#/components/parameters/TimeslotStartDateQueryParameter'
+        - $ref: '#/components/parameters/TimeslotEndDateQueryParameter'
       responses:
-        "200":
+        '200':
           description: Paginated list of historical political events matching the provided filters.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/event_EventListResponseBody"
-        "400":
+                $ref: '#/components/schemas/event_EventListResponseBody'
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error400"
-        "401":
+                $ref: '#/components/schemas/Error400'
+        '401':
           description: Unauthorized
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error401"
-        "403":
+                $ref: '#/components/schemas/Error401'
+        '403':
           description: Forbidden
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error403"
-        "404":
+                $ref: '#/components/schemas/Error403'
+        '404':
           description: Not Found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error404"
-        "406":
+                $ref: '#/components/schemas/Error404'
+        '406':
           description: Not Acceptable
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error406"
-        "429":
+                $ref: '#/components/schemas/Error406'
+        '429':
           description: Too Many Requests
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error429"
-        "500":
+                $ref: '#/components/schemas/Error429'
+        '500':
           description: Internal Server Error
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BasicErrorObject"
+                $ref: '#/components/schemas/BasicErrorObject'
   /v2/metadata/event-types:
     get:
       operationId: v2_metadata_event_types_get
@@ -149,56 +149,56 @@ paths:
       tags:
         - Metadata
       parameters:
-        - $ref: "#/components/parameters/Accept"
+        - $ref: '#/components/parameters/Accept'
       responses:
-        "200":
+        '200':
           description: List of available event type values for filtering.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/EventTypeMetadataListResponseBody"
-        "400":
+                $ref: '#/components/schemas/EventTypeMetadataListResponseBody'
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error400"
-        "401":
+                $ref: '#/components/schemas/Error400'
+        '401':
           description: Unauthorized
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error401"
-        "403":
+                $ref: '#/components/schemas/Error401'
+        '403':
           description: Forbidden
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error403"
-        "404":
+                $ref: '#/components/schemas/Error403'
+        '404':
           description: Not Found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error404"
-        "406":
+                $ref: '#/components/schemas/Error404'
+        '406':
           description: Not Acceptable
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error406"
-        "429":
+                $ref: '#/components/schemas/Error406'
+        '429':
           description: Too Many Requests
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error429"
-        "500":
+                $ref: '#/components/schemas/Error429'
+        '500':
           description: Internal Server Error
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BasicErrorObject"
+                $ref: '#/components/schemas/BasicErrorObject'
   /v2/metadata/regions:
     get:
       operationId: v2_metadata_regions_get
@@ -207,56 +207,56 @@ paths:
       tags:
         - Metadata
       parameters:
-        - $ref: "#/components/parameters/Accept"
+        - $ref: '#/components/parameters/Accept'
       responses:
-        "200":
+        '200':
           description: List of available region values for filtering.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/RegionMetadataListResponseBody"
-        "400":
+                $ref: '#/components/schemas/RegionMetadataListResponseBody'
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error400"
-        "401":
+                $ref: '#/components/schemas/Error400'
+        '401':
           description: Unauthorized
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error401"
-        "403":
+                $ref: '#/components/schemas/Error401'
+        '403':
           description: Forbidden
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error403"
-        "404":
+                $ref: '#/components/schemas/Error403'
+        '404':
           description: Not Found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error404"
-        "406":
+                $ref: '#/components/schemas/Error404'
+        '406':
           description: Not Acceptable
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error406"
-        "429":
+                $ref: '#/components/schemas/Error406'
+        '429':
           description: Too Many Requests
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error429"
-        "500":
+                $ref: '#/components/schemas/Error429'
+        '500':
           description: Internal Server Error
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BasicErrorObject"
+                $ref: '#/components/schemas/BasicErrorObject'
   /v2/metadata/country-codes:
     get:
       operationId: v2_metadata_country_codes_get
@@ -265,59 +265,59 @@ paths:
       tags:
         - Metadata
       parameters:
-        - $ref: "#/components/parameters/Accept"
-        - $ref: "#/components/parameters/PageQueryParameter"
-        - $ref: "#/components/parameters/PageSizeQueryParameter"
-        - $ref: "#/components/parameters/CountryCodeSearchQueryParameter"
+        - $ref: '#/components/parameters/Accept'
+        - $ref: '#/components/parameters/PageQueryParameter'
+        - $ref: '#/components/parameters/PageSizeQueryParameter'
+        - $ref: '#/components/parameters/CountryCodeSearchQueryParameter'
       responses:
-        "200":
+        '200':
           description: List of available country code values for filtering.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CountryCodeMetadataListResponseBody"
-        "400":
+                $ref: '#/components/schemas/CountryCodeMetadataListResponseBody'
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error400"
-        "401":
+                $ref: '#/components/schemas/Error400'
+        '401':
           description: Unauthorized
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error401"
-        "403":
+                $ref: '#/components/schemas/Error401'
+        '403':
           description: Forbidden
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error403"
-        "404":
+                $ref: '#/components/schemas/Error403'
+        '404':
           description: Not Found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error404"
-        "406":
+                $ref: '#/components/schemas/Error404'
+        '406':
           description: Not Acceptable
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error406"
-        "429":
+                $ref: '#/components/schemas/Error406'
+        '429':
           description: Too Many Requests
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error429"
-        "500":
+                $ref: '#/components/schemas/Error429'
+        '500':
           description: Internal Server Error
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BasicErrorObject"
+                $ref: '#/components/schemas/BasicErrorObject'
 components:
   securitySchemes:
     BearerAuth:
@@ -364,7 +364,7 @@ components:
       schema:
         type: array
         items:
-          $ref: "#/components/schemas/event_EventType"
+          $ref: '#/components/schemas/event_EventType'
         minItems: 0
         maxItems: 1000
         example:
@@ -380,7 +380,7 @@ components:
       schema:
         type: array
         items:
-          $ref: "#/components/schemas/Region"
+          $ref: '#/components/schemas/Region'
         minItems: 0
         maxItems: 10
         example:
@@ -413,16 +413,16 @@ components:
       description: Timeslot start date-time in UTC (ISO 8601) to filter by.
       required: false
       schema:
-        $ref: "#/components/schemas/event_DateTime"
-      example: "2022-05-01T00:00:00Z"
+        $ref: '#/components/schemas/event_DateTime'
+      example: '2022-05-01T00:00:00Z'
     TimeslotEndDateQueryParameter:
       name: timeslot_end
       in: query
       description: Timeslot end date-time in UTC (ISO 8601) to filter by.
       required: false
       schema:
-        $ref: "#/components/schemas/event_DateTime"
-      example: "2022-05-30T18:20:00Z"
+        $ref: '#/components/schemas/event_DateTime'
+      example: '2022-05-30T18:20:00Z'
     CountryCodeSearchQueryParameter:
       name: q
       in: query
@@ -442,7 +442,7 @@ components:
       type: object
       properties:
         id:
-          $ref: "#/components/schemas/ResourceId"
+          $ref: '#/components/schemas/ResourceId'
         code:
           type: integer
           description: An application-specific error code, expressed as a string value.
@@ -476,21 +476,21 @@ components:
       properties:
         type:
           allOf:
-            - $ref: "#/components/schemas/EventType"
+            - $ref: '#/components/schemas/EventType'
             - example: WARFARE_AND_ARMED_CONFLICTS
         wikidataId:
           allOf:
-            - $ref: "#/components/schemas/WikidataId"
+            - $ref: '#/components/schemas/WikidataId'
         name:
-          $ref: "#/components/schemas/EventName"
+          $ref: '#/components/schemas/EventName'
         timeStateRelativeToNow:
           allOf:
-            - $ref: "#/components/schemas/EventTimeStateRelativeToNow"
+            - $ref: '#/components/schemas/EventTimeStateRelativeToNow'
             - example: FUTURE
         startTime:
           allOf:
-            - $ref: "#/components/schemas/DateTime"
-            - example: "2011-03-15"
+            - $ref: '#/components/schemas/DateTime'
+            - example: '2011-03-15'
       required:
         - type
         - wikidataId
@@ -502,11 +502,11 @@ components:
         data:
           type: array
           items:
-            $ref: "#/components/schemas/Event"
+            $ref: '#/components/schemas/Event'
           maxItems: 10000
     Error400:
       allOf:
-        - $ref: "#/components/schemas/BasicErrorObject"
+        - $ref: '#/components/schemas/BasicErrorObject'
         - type: object
           properties:
             status:
@@ -515,7 +515,7 @@ components:
               example: Bad request
     Error401:
       allOf:
-        - $ref: "#/components/schemas/BasicErrorObject"
+        - $ref: '#/components/schemas/BasicErrorObject'
         - type: object
           properties:
             status:
@@ -524,7 +524,7 @@ components:
               example: Unauthorized
     Error403:
       allOf:
-        - $ref: "#/components/schemas/BasicErrorObject"
+        - $ref: '#/components/schemas/BasicErrorObject'
         - type: object
           properties:
             status:
@@ -533,7 +533,7 @@ components:
               example: Forbidden
     Error404:
       allOf:
-        - $ref: "#/components/schemas/BasicErrorObject"
+        - $ref: '#/components/schemas/BasicErrorObject'
         - type: object
           properties:
             status:
@@ -542,7 +542,7 @@ components:
               example: Not Found
     Error406:
       allOf:
-        - $ref: "#/components/schemas/BasicErrorObject"
+        - $ref: '#/components/schemas/BasicErrorObject'
         - type: object
           properties:
             status:
@@ -551,7 +551,7 @@ components:
               example: Not Acceptable
     Error429:
       allOf:
-        - $ref: "#/components/schemas/BasicErrorObject"
+        - $ref: '#/components/schemas/BasicErrorObject'
         - type: object
           properties:
             status:
@@ -615,7 +615,7 @@ components:
       maxLength: 35
       format: date-time
       pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
-      example: "2011-03-15T00:00:00Z"
+      example: '2011-03-15T00:00:00Z'
     event_WikidataId:
       type: string
       description: Wikidata entity ID (e.g., Q178810).
@@ -623,6 +623,14 @@ components:
       maxLength: 32
       pattern: ^Q[1-9][0-9]*$
       example: Q178810
+    WikidataUrl:
+      type: string
+      description: URL of the corresponding Wikidata item.
+      minLength: 27
+      maxLength: 120
+      format: uri
+      pattern: ^https?://(www\.)?wikidata\.org/wiki/Q[1-9][0-9]*$
+      example: https://www.wikidata.org/wiki/Q178810
     event_EventName:
       type: string
       description: Name of a historical political Event.
@@ -636,12 +644,28 @@ components:
       minLength: 1
       maxLength: 5000
       pattern: ^.*\S.*$
-      example: "The Syrian civil war is an ongoing multi-sided civil war in Syria fought between the Ba'athist Syrian Arab Republic led by Syrian President Bashar al-Assad, along with domestic and foreign allies, and various domestic and foreign forces opposing both the Syrian government and each other in varying combinations. The war is currently the second deadliest of the 21st century. "
+      example: 'The Syrian civil war is an ongoing multi-sided civil war in Syria fought between the Ba''athist Syrian Arab Republic led by Syrian President Bashar al-Assad, along with domestic and foreign allies, and various domestic and foreign forces opposing both the Syrian government and each other in varying combinations. The war is currently the second deadliest of the 21st century. '
+    WikipediaUrl:
+      type: string
+      description: URL of the corresponding Wikipedia article.
+      minLength: 24
+      maxLength: 300
+      format: uri
+      pattern: ^https?://([a-z]{2,3}\.)?wikipedia\.org/wiki/.+$
+      example: https://en.wikipedia.org/wiki/Syrian_civil_war
+    EventImageUrl:
+      type: string
+      description: URL of an image representing the event.
+      minLength: 12
+      maxLength: 500
+      format: uri
+      pattern: ^https?://.+$
+      example: https://upload.wikimedia.org/example/event-image.jpg
     RegionList:
       type: array
       description: List of World Regions to filter Events.
       items:
-        $ref: "#/components/schemas/Region"
+        $ref: '#/components/schemas/Region'
       minItems: 0
       maxItems: 10
     Country:
@@ -650,7 +674,7 @@ components:
       properties:
         wikidataId:
           allOf:
-            - $ref: "#/components/schemas/event_WikidataId"
+            - $ref: '#/components/schemas/event_WikidataId'
             - example: Q858
         name:
           type: string
@@ -665,7 +689,7 @@ components:
       type: array
       description: List of Countries related to the Event.
       items:
-        $ref: "#/components/schemas/Country"
+        $ref: '#/components/schemas/Country'
       minItems: 0
       maxItems: 200
     Location:
@@ -674,7 +698,7 @@ components:
       properties:
         wikidataId:
           allOf:
-            - $ref: "#/components/schemas/event_WikidataId"
+            - $ref: '#/components/schemas/event_WikidataId'
             - example: Q858
         name:
           type: string
@@ -696,7 +720,7 @@ components:
       type: array
       description: List of Locations related to the Event.
       items:
-        $ref: "#/components/schemas/Location"
+        $ref: '#/components/schemas/Location'
       minItems: 0
       maxItems: 200
     event_EventTimeStateRelativeToNow:
@@ -719,29 +743,36 @@ components:
       properties:
         type:
           allOf:
-            - $ref: "#/components/schemas/event_EventType"
+            - $ref: '#/components/schemas/event_EventType'
             - example: WARFARE_AND_ARMED_CONFLICTS
         wikidataId:
-          $ref: "#/components/schemas/event_WikidataId"
+          $ref: '#/components/schemas/event_WikidataId'
+        wikidataUrl:
+          $ref: '#/components/schemas/WikidataUrl'
         name:
-          $ref: "#/components/schemas/event_EventName"
+          $ref: '#/components/schemas/event_EventName'
         description:
-          $ref: "#/components/schemas/EventDescription"
+          $ref: '#/components/schemas/EventDescription'
+        wikipediaUrl:
+          $ref: '#/components/schemas/WikipediaUrl'
+        imageUrl:
+          $ref: '#/components/schemas/EventImageUrl'
         regions:
-          $ref: "#/components/schemas/RegionList"
+          $ref: '#/components/schemas/RegionList'
         countries:
-          $ref: "#/components/schemas/CountryList"
+          $ref: '#/components/schemas/CountryList'
         locations:
-          $ref: "#/components/schemas/LocationList"
+          $ref: '#/components/schemas/LocationList'
         timeStateRelativeToNow:
-          $ref: "#/components/schemas/event_EventTimeStateRelativeToNow"
+          $ref: '#/components/schemas/event_EventTimeStateRelativeToNow'
         startDateTime:
-          $ref: "#/components/schemas/event_DateTime"
+          $ref: '#/components/schemas/event_DateTime'
         endDateTime:
-          $ref: "#/components/schemas/event_DateTime"
+          $ref: '#/components/schemas/event_DateTime'
       required:
         - type
         - wikidataId
+        - wikidataUrl
         - name
         - timeStateRelativeToNow
         - startDateTime
@@ -785,11 +816,11 @@ components:
         data:
           type: array
           items:
-            $ref: "#/components/schemas/event_Event"
+            $ref: '#/components/schemas/event_Event'
           minItems: 0
           maxItems: 1000
         pagination:
-          $ref: "#/components/schemas/Pagination"
+          $ref: '#/components/schemas/Pagination'
       required:
         - data
         - pagination
@@ -798,7 +829,7 @@ components:
       description: Metadata entry for an event type filter value.
       properties:
         code:
-          $ref: "#/components/schemas/event_EventType"
+          $ref: '#/components/schemas/event_EventType'
         name:
           type: string
           minLength: 1
@@ -821,7 +852,7 @@ components:
         data:
           type: array
           items:
-            $ref: "#/components/schemas/EventTypeMetadataItem"
+            $ref: '#/components/schemas/EventTypeMetadataItem'
           minItems: 0
           maxItems: 1000
           example:
@@ -841,7 +872,7 @@ components:
       description: Metadata entry for a region filter value.
       properties:
         code:
-          $ref: "#/components/schemas/Region"
+          $ref: '#/components/schemas/Region'
         name:
           type: string
           minLength: 1
@@ -887,7 +918,7 @@ components:
         data:
           type: array
           items:
-            $ref: "#/components/schemas/RegionMetadataItem"
+            $ref: '#/components/schemas/RegionMetadataItem'
           minItems: 0
           maxItems: 50
           example:
@@ -911,7 +942,7 @@ components:
       description: Metadata entry for a country code filter value.
       properties:
         code:
-          $ref: "#/components/schemas/CountryCode"
+          $ref: '#/components/schemas/CountryCode'
         name:
           type: string
           minLength: 1
@@ -927,7 +958,7 @@ components:
         data:
           type: array
           items:
-            $ref: "#/components/schemas/CountryCodeMetadataItem"
+            $ref: '#/components/schemas/CountryCodeMetadataItem'
           minItems: 0
           maxItems: 500
           example:
@@ -936,7 +967,7 @@ components:
             - code: FRA
               name: France
         pagination:
-          $ref: "#/components/schemas/Pagination"
+          $ref: '#/components/schemas/Pagination'
       required:
         - data
         - pagination

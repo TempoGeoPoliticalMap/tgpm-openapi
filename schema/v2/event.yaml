@@ -46,6 +46,15 @@ WikidataId:
   pattern: "^Q[1-9][0-9]*$"
   example: "Q178810"
 
+WikidataUrl:
+  type: string
+  description: "URL of the corresponding Wikidata item."
+  minLength: 27
+  maxLength: 120
+  format: uri
+  pattern: "^https?://(www\\.)?wikidata\\.org/wiki/Q[1-9][0-9]*$"
+  example: "https://www.wikidata.org/wiki/Q178810"
+
 EventName:
   type: string
   description: "Name of a historical political Event."
@@ -61,6 +70,24 @@ EventDescription:
   maxLength: 5000
   pattern: '^.*\S.*$'
   example: "The Syrian civil war is an ongoing multi-sided civil war in Syria fought between the Ba'athist Syrian Arab Republic led by Syrian President Bashar al-Assad, along with domestic and foreign allies, and various domestic and foreign forces opposing both the Syrian government and each other in varying combinations. The war is currently the second deadliest of the 21st century. "
+
+WikipediaUrl:
+  type: string
+  description: "URL of the corresponding Wikipedia article."
+  minLength: 24
+  maxLength: 300
+  format: uri
+  pattern: "^https?://([a-z]{2,3}\\.)?wikipedia\\.org/wiki/.+$"
+  example: "https://en.wikipedia.org/wiki/Syrian_civil_war"
+
+EventImageUrl:
+  type: string
+  description: "URL of an image representing the event."
+  minLength: 12
+  maxLength: 500
+  format: uri
+  pattern: "^https?://.+$"
+  example: "https://upload.wikimedia.org/example/event-image.jpg"
 
 Region:
   type: string
@@ -202,10 +229,16 @@ Event:
         - example: "WARFARE_AND_ARMED_CONFLICTS"
     wikidataId:
       $ref: "#/WikidataId"
+    wikidataUrl:
+      $ref: "#/WikidataUrl"
     name:
       $ref: "#/EventName"
     description:
       $ref: "#/EventDescription"
+    wikipediaUrl:
+      $ref: "#/WikipediaUrl"
+    imageUrl:
+      $ref: "#/EventImageUrl"
     regions:
       $ref: "#/RegionList"
     countries:
@@ -221,6 +254,7 @@ Event:
   required:
     - type
     - wikidataId
+    - wikidataUrl
     - name
     - timeStateRelativeToNow
     - startDateTime
