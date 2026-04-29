@@ -1,0 +1,287 @@
+# Models
+# Note: This file is a schema fragment; local refs (e.g. '#/Event') are resolved via bundling from openapi.yaml.
+
+EventType:
+  type: string
+  description: Type of an Event.
+  minLength: 3
+  maxLength: 100
+  pattern: "^[A-Z][A-Z0-9_]*$"
+  enum:
+    - GEOPOLITICAL_GROUP
+    - INTERNATIONAL_ORGANISATION
+    - MILITARY_ALLIANCE
+    - MULTINATIONAL_MILITARY_COALITION
+    - POLITICAL_CONFERENCE
+    - POLITICAL_CRISIS
+    - POLITICAL_MURDER
+    - SOURCE_OF_INTERNATIONAL_LAW
+    - SUPRANATIONAL_UNION
+    - WARFARE_AND_ARMED_CONFLICTS
+  x-enumDescriptions:
+    GEOPOLITICAL_GROUP: "Political grouping of states with shared geopolitical interests."
+    INTERNATIONAL_ORGANISATION: "Intergovernmental organisation operating across multiple countries."
+    MILITARY_ALLIANCE: "Formal military alliance between states."
+    MULTINATIONAL_MILITARY_COALITION: "Coalition of multiple countries formed for military operations."
+    POLITICAL_CONFERENCE: "Formal political conference involving state or institutional actors."
+    POLITICAL_CRISIS: "Significant political instability or confrontation."
+    POLITICAL_MURDER: "Politically motivated assassination or killing."
+    SOURCE_OF_INTERNATIONAL_LAW: "Treaty, convention, or other recognised source of international law."
+    SUPRANATIONAL_UNION: "Union in which member states delegate authority to shared institutions."
+    WARFARE_AND_ARMED_CONFLICTS: "Armed hostilities, military operations, and violent conflict between organised actors."
+
+EventTypeList:
+  type: array
+  description: "List of Event Types to filter Events."
+  items:
+    $ref: "#/EventType"
+  minItems: 0
+  maxItems: 1000
+
+WikidataId:
+  type: string
+  description: "Wikidata entity ID (e.g., Q178810)."
+  minLength: 2
+  maxLength: 32
+  pattern: "^Q[1-9][0-9]*$"
+  example: "Q178810"
+
+WikidataUrl:
+  type: string
+  description: "URL of the corresponding Wikidata item."
+  minLength: 27
+  maxLength: 120
+  format: uri
+  pattern: "^https?://(www\\.)?wikidata\\.org/wiki/Q[1-9][0-9]*$"
+  example: "https://www.wikidata.org/wiki/Q178810"
+
+EventName:
+  type: string
+  description: "Name of a historical political Event."
+  minLength: 1
+  maxLength: 200
+  pattern: '^.*\S.*$'
+  example: "Syrian Civil War"
+
+EventDescription:
+  type: string
+  description: "Detailed information about a historical political Event."
+  minLength: 1
+  maxLength: 5000
+  pattern: '^.*\S.*$'
+  example: "The Syrian civil war is an ongoing multi-sided civil war in Syria fought between the Ba'athist Syrian Arab Republic led by Syrian President Bashar al-Assad, along with domestic and foreign allies, and various domestic and foreign forces opposing both the Syrian government and each other in varying combinations. The war is currently the second deadliest of the 21st century. "
+
+WikipediaUrl:
+  type: string
+  description: "URL of the corresponding Wikipedia article."
+  minLength: 24
+  maxLength: 300
+  format: uri
+  pattern: "^https?://([a-z]{2,3}\\.)?wikipedia\\.org/wiki/.+$"
+  example: "https://en.wikipedia.org/wiki/Syrian_civil_war"
+
+EventImageUrl:
+  type: string
+  description: "URL of an image representing the event."
+  minLength: 12
+  maxLength: 500
+  format: uri
+  pattern: "^https?://.+$"
+  example: "https://upload.wikimedia.org/example/event-image.jpg"
+
+Region:
+  type: string
+  description: World Region.
+  minLength: 10
+  maxLength: 40
+  pattern: "^[A-Z_]+$"
+  enum:
+    - EAST_ASIA_AND_PACIFIC
+    - EUROPE_AND_CENTRAL_ASIA
+    - LATIN_AMERICA_AND_CARIBBEAN
+    - MIDDLE_EAST_AND_NORTH_AFRICA
+    - NORTH_AMERICA
+    - SOUTH_ASIA
+    - SUB_SAHARAN_AFRICA
+  x-enumDescriptions:
+    EAST_ASIA_AND_PACIFIC: "Countries in East Asia, Southeast Asia, and Pacific island regions."
+    EUROPE_AND_CENTRAL_ASIA: "Countries in Europe and Central Asia."
+    LATIN_AMERICA_AND_CARIBBEAN: "Countries in Latin America and Caribbean regions."
+    MIDDLE_EAST_AND_NORTH_AFRICA: "Countries in the Middle East and North Africa."
+    NORTH_AMERICA: "Countries in North America."
+    SOUTH_ASIA: "Countries in South Asia."
+    SUB_SAHARAN_AFRICA: "Countries in Sub-Saharan Africa."
+
+RegionList:
+  type: array
+  description: "List of World Regions to filter Events."
+  items:
+    $ref: "#/Region"
+  minItems: 0
+  maxItems: 10
+
+CountryCode:
+  type: string
+  description: ISO 3166-1 alpha-3 country code (3 uppercase letters).
+  minLength: 3
+  maxLength: 3
+  pattern: "^[A-Z]{3}$"
+  example: "SYR"
+
+CountryCodeList:
+  type: array
+  description: "List of Country Codes to filter Events."
+  items:
+    $ref: "#/CountryCode"
+  minItems: 0
+  maxItems: 250
+
+Country:
+  type: object
+  description: "Information about a Country related to the Event."
+  properties:
+    wikidataId:
+      allOf:
+        - $ref: "#/WikidataId"
+        - example: "Q858"
+    name:
+      type: string
+      minLength: 1
+      maxLength: 120
+      pattern: '^.*\S.*$'
+      example: "Syria"
+  required:
+    - wikidataId
+    - name
+
+CountryList:
+  type: array
+  description: "List of Countries related to the Event."
+  items:
+    $ref: "#/Country"
+  minItems: 0
+  maxItems: 200
+
+Location:
+  type: object
+  description: "Information about a Location related to the Event."
+  properties:
+    wikidataId:
+      allOf:
+        - $ref: "#/WikidataId"
+        - example: "Q858"
+    name:
+      type: string
+      minLength: 1
+      maxLength: 120
+      pattern: '^.*\S.*$'
+      example: "Syria"
+    coordinate:
+      type: string
+      minLength: 7
+      maxLength: 32
+      pattern: '^-?\d{1,2}\.\d+,-?\d{1,3}\.\d+$'
+      example: "39.3112722,-102.2917972"
+  required:
+    - wikidataId
+    - name
+    - coordinate
+
+LocationList:
+  type: array
+  description: "List of Locations related to the Event."
+  items:
+    $ref: "#/Location"
+  minItems: 0
+  maxItems: 200
+
+DateTime:
+  type: string
+  description: "Event timestamp in UTC using ISO 8601 date-time format."
+  minLength: 20
+  maxLength: 35
+  format: date-time
+  pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$'
+  example: "2011-03-15T00:00:00Z"
+
+EventTimeStateRelativeToNow:
+  type: string
+  description: Indicates whether event is in past, happens now or will occur in future.
+  minLength: 4
+  maxLength: 7
+  pattern: "^[A-Z_]+$"
+  enum:
+    - PAST
+    - ONGOING
+    - FUTURE
+  x-enumDescriptions:
+    PAST: "The event has already completed."
+    ONGOING: "The event is currently in progress."
+    FUTURE: "The event is expected to happen in the future."
+
+Event:
+  type: object
+  description: "Historical political Event."
+  properties:
+    type:
+      allOf:
+        - $ref: "#/EventType"
+        - example: "WARFARE_AND_ARMED_CONFLICTS"
+    wikidataId:
+      $ref: "#/WikidataId"
+    wikidataUrl:
+      $ref: "#/WikidataUrl"
+    name:
+      $ref: "#/EventName"
+    description:
+      $ref: "#/EventDescription"
+    wikipediaUrl:
+      $ref: "#/WikipediaUrl"
+    imageUrl:
+      $ref: "#/EventImageUrl"
+    regions:
+      $ref: "#/RegionList"
+    countries:
+      $ref: "#/CountryList"
+    locations:
+      $ref: "#/LocationList"
+    timeStateRelativeToNow:
+      $ref: "#/EventTimeStateRelativeToNow"
+    startDateTime:
+      $ref: "#/DateTime"
+    endDateTime:
+      $ref: "#/DateTime"
+  required:
+    - type
+    - wikidataId
+    - wikidataUrl
+    - name
+    - timeStateRelativeToNow
+    - startDateTime
+
+# Request Bodies
+
+# Response Bodies
+
+EventResponseBody:
+  type: object
+  properties:
+    data:
+      $ref: "#/Event"
+  required:
+    - data
+
+EventListResponseBody:
+  type: object
+  properties:
+    data:
+      type: array
+      items:
+        $ref: "#/Event"
+      minItems: 0
+      maxItems: 1000
+    pagination:
+      $ref: "pagination.yaml#/Pagination"
+  required:
+    - data
+    - pagination

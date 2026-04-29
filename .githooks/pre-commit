@@ -1,5 +1,13 @@
-#!/bin/sh
-set -e
+#!/usr/bin/env sh
+set -eu
 
-npx swagger-cli bundle -t yaml openapi.yaml > openapi.bundled.yaml
-git add openapi.bundled.yaml
+if [ ! -d node_modules ]; then
+  echo "node_modules not found. Run: npm install"
+  exit 1
+fi
+
+./scripts/generate-bundled-apis.sh
+npx prettier --write "openapi.yaml" "api/**/*.yaml" "schema/**/*.yaml" "openapi.bundled.yaml" "README.md" "AGENTS.md"
+npm run -s lint:openapi
+npm run -s validate:openapi
+npm run -s format:check

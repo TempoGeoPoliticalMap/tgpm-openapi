@@ -1,0 +1,34 @@
+Pagination:
+  type: object
+  description: Pagination metadata for list responses.
+  properties:
+    page:
+      type: integer
+      format: int32
+      minimum: 1
+      example: 1
+    pageSize:
+      type: integer
+      format: int32
+      minimum: 1
+      maximum: 1000
+      example: 100
+    totalItems:
+      type: integer
+      format: int64
+      minimum: 0
+      example: 256
+    totalPages:
+      type: integer
+      format: int32
+      minimum: 0
+      example: 3
+    hasNextPage:
+      type: boolean
+      example: true
+  required:
+    - page
+    - pageSize
+    - totalItems
+    - totalPages
+    - hasNextPage

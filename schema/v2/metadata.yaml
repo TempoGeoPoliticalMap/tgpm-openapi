@@ -1,0 +1,147 @@
+# Models
+
+EventTypeMetadataItem:
+  type: object
+  description: Metadata entry for an event type filter value.
+  properties:
+    code:
+      $ref: "./event.yaml#/EventType"
+    name:
+      type: string
+      minLength: 1
+      maxLength: 120
+      pattern: '^.*\S.*$'
+      example: "Warfare and Armed Conflicts"
+    description:
+      type: string
+      minLength: 1
+      maxLength: 500
+      pattern: '^.*\S.*$'
+      example: "Armed hostilities, military operations, and violent conflict between organised actors."
+  required:
+    - code
+    - name
+    - description
+
+EventTypeMetadataListResponseBody:
+  type: object
+  properties:
+    data:
+      type: array
+      items:
+        $ref: "#/EventTypeMetadataItem"
+      minItems: 0
+      maxItems: 1000
+      example:
+        - code: GEOPOLITICAL_GROUP
+          name: "Geopolitical Group"
+          description: "Political grouping of states with shared geopolitical interests."
+        - code: INTERNATIONAL_ORGANISATION
+          name: "International Organisation"
+          description: "Intergovernmental organisation operating across multiple countries."
+        - code: WARFARE_AND_ARMED_CONFLICTS
+          name: "Warfare and Armed Conflicts"
+          description: "Armed hostilities, military operations, and violent conflict between organised actors."
+  required:
+    - data
+
+RegionMetadataItem:
+  type: object
+  description: Metadata entry for a region filter value.
+  properties:
+    code:
+      $ref: "./event.yaml#/Region"
+    name:
+      type: string
+      minLength: 1
+      maxLength: 120
+      pattern: '^.*\S.*$'
+      example: "Europe and Central Asia"
+    description:
+      type: string
+      minLength: 1
+      maxLength: 300
+      pattern: '^.*\S.*$'
+      example: "Countries in Europe and Central Asia."
+    displayOrder:
+      type: integer
+      format: int32
+      minimum: 1
+      example: 2
+    parentCode:
+      type: string
+      nullable: true
+      minLength: 10
+      maxLength: 40
+      pattern: "^[A-Z_]+$"
+      example: null
+    aliases:
+      type: array
+      minItems: 0
+      maxItems: 20
+      items:
+        type: string
+        minLength: 1
+        maxLength: 120
+        pattern: '^.*\S.*$'
+      example:
+        - "MENA"
+  required:
+    - code
+    - name
+    - description
+
+RegionMetadataListResponseBody:
+  type: object
+  properties:
+    data:
+      type: array
+      items:
+        $ref: "#/RegionMetadataItem"
+      minItems: 0
+      maxItems: 50
+      example:
+        - code: EUROPE_AND_CENTRAL_ASIA
+          name: "Europe and Central Asia"
+          description: "Countries in Europe and Central Asia."
+        - code: MIDDLE_EAST_AND_NORTH_AFRICA
+          name: "Middle East and North Africa"
+          description: "Countries in the Middle East and North Africa."
+  required:
+    - data
+
+CountryCodeMetadataItem:
+  type: object
+  description: Metadata entry for a country code filter value.
+  properties:
+    code:
+      $ref: "./event.yaml#/CountryCode"
+    name:
+      type: string
+      minLength: 1
+      maxLength: 120
+      pattern: '^.*\S.*$'
+      example: "United Kingdom"
+  required:
+    - code
+    - name
+
+CountryCodeMetadataListResponseBody:
+  type: object
+  properties:
+    data:
+      type: array
+      items:
+        $ref: "#/CountryCodeMetadataItem"
+      minItems: 0
+      maxItems: 500
+      example:
+        - code: GBR
+          name: "United Kingdom"
+        - code: FRA
+          name: "France"
+    pagination:
+      $ref: "./pagination.yaml#/Pagination"
+  required:
+    - data
+    - pagination
