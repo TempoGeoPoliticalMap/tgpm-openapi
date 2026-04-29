@@ -10,21 +10,25 @@ Enable the repository pre-commit hook once per clone:
 git config core.hooksPath .githooks
 ```
 
-The pre-commit hook runs `./generate-bundled-apis.sh`.
-
 Install development tools once per clone so pre-commit checks can run:
 
 ```sh
 npm install
 ```
 
-Pre-commit checks now run:
+The pre-commit hook runs `./scripts/generate-bundled-apis.sh` and then:
 
-- OpenAPI bundle generation (`npx @redocly/cli bundle openapi.yaml --output openapi.bundled.yaml`)
-- Auto-format of generated bundle (`prettier --write openapi.bundled.yaml`)
+- OpenAPI bundle generation (`@redocly/cli bundle openapi.yaml --output openapi.bundled.yaml`)
+- Auto-format all YAML and Markdown files (`prettier --write`)
 - YAML/Markdown format check (`prettier --check`)
 - OpenAPI lint (`spectral lint`)
 - OpenAPI validation (`node scripts/validate-openapi.mjs`)
+
+To regenerate the bundle manually:
+
+```sh
+./scripts/generate-bundled-apis.sh
+```
 
 ## Specification conventions
 

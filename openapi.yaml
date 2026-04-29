@@ -2,11 +2,11 @@ openapi: 3.0.3
 info:
   title: TempoGeoPolitical Map RESTful API
   description: API for querying historical political events and metadata filter values.
-  version: 0.2.0
+  version: 1.0.0
   contact:
     name: TempoGeoPolitical Map API Team
 servers:
-  - url: "https://tgpm.world"
+  - url: "https://api.tgpm.world"
     description: Production
   - url: "http://localhost:8080"
     description: Local development
@@ -18,8 +18,6 @@ tags:
 
 paths:
   # Events
-  /v1/events:
-    $ref: "api/v1/event.yaml#/EventList"
   /v2/events:
     $ref: "api/v2/event.yaml#/EventList"
   /v2/metadata/event-types:

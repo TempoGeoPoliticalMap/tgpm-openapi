@@ -2,7 +2,7 @@
 
 ## OpenAPI versioning and structure
 
-- `openapi.yaml` exposes both `/v1/events` and `/v2/events`.
+- `openapi.yaml` exposes `/v2/events` and the `/v2/metadata/*` endpoints.
 - Component names are version-prefixed (`V1...`, `V2...`) to avoid cross-version ambiguity.
 - V2 metadata endpoints are defined in `api/v2/metadata.yaml` and schemas in `schema/v2/metadata.yaml`.
 
@@ -30,8 +30,8 @@
 ## Workflow
 
 - Pre-commit hook runs:
-  - `./generate-bundled-apis.sh` (uses `@redocly/cli bundle`)
-  - `npx prettier --write openapi.bundled.yaml`
+  - `./scripts/generate-bundled-apis.sh` (uses `@redocly/cli bundle`)
+  - `npx prettier --write` on all YAML and Markdown files
   - `npm run -s format:check`
   - `npm run -s lint:openapi`
   - `npm run -s validate:openapi`
