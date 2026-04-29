@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+
+npx swagger-cli bundle -t yaml openapi.yaml > openapi.bundled.yaml
+git add openapi.bundled.yaml

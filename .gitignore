@@ -8,3 +8,5 @@
 /.idea/swagger-settings.xml
 /.idea/tgpm-openapi.iml
 /.idea/vcs.xml
+/node_modules/
+/.idea/copilot.data.migration.ask2agent.xml

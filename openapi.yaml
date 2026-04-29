@@ -1,62 +1,20 @@
 openapi: 3.0.3
 info:
   title: TempoGeoPolitical Map RESTful API
-  version: 0.0.1
+  version: 1.0.0
 servers:
-  #  TODO TGPM-5
-  - url: 'https://tgpm.world'
+  - url: 'https://api.tgpm.world'
     description: Production
+  - url: 'http://localhost:8080'
+    description: Local
 security: [ ]
 #  - JWT: [ ]
-tags:
-  - name: Events
-    description: Historical Political Events APIs
 
-paths:
-
-  # Events
-  /v1/events:
-    $ref: 'api/v1/event.yaml#/EventList'
+paths: {}
 
 components:
 
   schemas:
-
-    # OBJECTS
-    EventType:
-      $ref: 'schema/v1/event.yaml#/EventType'
-    EventTypeList:
-      $ref: 'schema/v1/event.yaml#/EventTypeList'
-    WikidataId:
-      $ref: 'schema/v1/event.yaml#/WikidataId'
-    EventName:
-      $ref: 'schema/v1/event.yaml#/EventName'
-    Region:
-      $ref: 'schema/v1/event.yaml#/Region'
-    RegionList:
-      $ref: 'schema/v1/event.yaml#/RegionList'
-    CountryCode:
-      $ref: 'schema/v1/event.yaml#/CountryCode'
-    CountryCodeList:
-      $ref: 'schema/v1/event.yaml#/CountryCodeList'
-    Country:
-      $ref: 'schema/v1/event.yaml#/Country'
-    CountryList:
-      $ref: 'schema/v1/event.yaml#/CountryList'
-    Location:
-      $ref: 'schema/v1/event.yaml#/Location'
-    LocationList:
-      $ref: 'schema/v1/event.yaml#/LocationList'
-    DateTime:
-      $ref: 'schema/v1/event.yaml#/DateTime'
-    Event:
-      $ref: 'schema/v1/event.yaml#/Event'
-    EventResponseBody:
-      $ref: 'schema/v1/event.yaml#/EventResponseBody'
-    EventListResponseBody:
-      $ref: 'schema/v1/event.yaml#/EventListResponseBody'
-    EventTimeStateRelativeToNow:
-      $ref: 'schema/v1/event.yaml#/EventTimeStateRelativeToNow'
 
     # ERRORS
     #    ErrorObjects:
@@ -82,27 +40,6 @@ components:
       $ref: 'schema/v1/error.yaml#/Error429'
 
     # PROPERTIES
-    # None
-
-  parameters:
-    Accept:
-      $ref: 'schema/v1/parameters.yaml#/Accept'
-    #    TODO TPGM-1 To impl filtration by type
-    #    EventTypeListQueryParameter:
-    #      $ref: 'schema/v1/parameters.yaml#/EventTypeListQueryParameter'
-    #    TODO TPGM-7 To impl filtration by Regions
-    #    EventRegionListQueryParameter:
-    #      $ref: 'schema/v1/parameters.yaml#/EventRegionListQueryParameter'
-    #    TODO TPGM-8 To impl filtration by Countries
-    #    EventCountryListQueryParameter:
-    #      $ref: 'schema/v1/parameters.yaml#/EventCountryListQueryParameter'
-    #    TODO TPGM-8 To impl filtration by Date
-    #    TimeslotStartDateQueryParameter:
-    #      $ref: 'schema/v1/parameters.yaml#/TimeslotStartDateQueryParameter'
-    #    TimeslotEndDateQueryParameter:
-    #      $ref: 'schema/v1/parameters.yaml#/TimeslotStartDateQueryParameter'
-
-    # Path Parameters
     # None
 
 #  securitySchemes:
